@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Paystack Inline SDK -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
   <style>
     :root {
       --bg: #fafafa;
@@ -37,16 +39,6 @@
       padding-bottom: 110px;
     }
 
-    .top-bar {
-      background: var(--primary);
-      color: var(--primary-text);
-      text-align: center;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 9px 12px;
-      letter-spacing: 0.01em;
-    }
-
     .container {
       max-width: 960px;
       margin: 0 auto;
@@ -54,7 +46,7 @@
     }
 
     .store-header {
-      padding: 18px 0 12px;
+      padding: 20px 0 12px;
     }
 
     .brand-title {
@@ -379,7 +371,7 @@
       font-weight: 500;
     }
 
-    /* Slide-Over Cart Drawer (Step 4) */
+    /* Slide-Over Cart Drawer */
     .cart-backdrop {
       position: fixed;
       inset: 0;
@@ -511,6 +503,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -518,9 +511,29 @@
       cursor: pointer;
     }
 
+    .delivery-opt-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
     .delivery-opt input {
-      margin-right: 8px;
+      margin-top: 3px;
       accent-color: var(--primary);
+    }
+
+    .delivery-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .delivery-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
     }
 
     .totals-box {
@@ -544,11 +557,6 @@
       font-size: 16px;
       font-weight: 700;
       margin-top: 4px;
-    }
-
-    .free-tag {
-      color: var(--green);
-      font-weight: 700;
     }
 
     .checkout-form {
@@ -601,13 +609,62 @@
       color: var(--text-muted);
       margin-top: 10px;
     }
+
+    /* Order Receipt Card (Step 5) */
+    .receipt-card {
+      display: none;
+      margin-top: 20px;
+      padding: 20px 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .receipt-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .receipt-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .receipt-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .receipt-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 999px;
+      background: var(--wa-green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    Free Lagos delivery over ₦25,000 • Nationwide dispatch
-  </div>
 
   <div class="container">
     <header class="store-header">
@@ -666,32 +723,38 @@
         <div class="section-label">Delivery Method</div>
         <div class="delivery-options">
           <label class="delivery-opt">
-            <span>
+            <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="lagos" checked />
-              Lagos Delivery (24–48h)
+              <span>
+                Lagos Same-Day Delivery (Bolt / inDrive)
+                <span class="delivery-sub">Dispatch fee is based on your address distance & paid directly to the rider on arrival</span>
+              </span>
             </span>
-            <span id="lagosFeeLabel">₦2,500</span>
+            <span class="delivery-badge">Pay rider</span>
           </label>
           <label class="delivery-opt">
-            <span>
+            <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="nationwide" />
-              Nationwide Dispatch
+              <span>
+                Nationwide Dispatch (Outside Lagos)
+                <span class="delivery-sub">Park / waybill delivery across Nigeria</span>
+              </span>
             </span>
-            <span>₦5,500</span>
+            <span class="delivery-badge">₦5,500</span>
           </label>
         </div>
 
         <div class="totals-box">
           <div class="totals-line">
-            <span>Subtotal</span>
+            <span>Items Subtotal</span>
             <span id="subtotalText">₦0</span>
           </div>
           <div class="totals-line">
             <span>Delivery</span>
-            <span id="deliveryText">₦0</span>
+            <span id="deliveryText">Paid on arrival (Bolt/inDrive)</span>
           </div>
           <div class="totals-line grand">
-            <span>Total</span>
+            <span>Pay Upfront Now</span>
             <span id="grandTotalText">₦0</span>
           </div>
         </div>
@@ -703,7 +766,7 @@
             <input type="text" id="custName" required placeholder="e.g. Tolu Adeyemi" />
           </div>
           <div class="field">
-            <label for="custEmail">Email Address (for receipt)</label>
+            <label for="custEmail">Email Address (for Paystack receipt)</label>
             <input type="email" id="custEmail" required placeholder="buyer@example.com" />
           </div>
           <div class="field">
@@ -711,8 +774,8 @@
             <input type="tel" id="custPhone" required placeholder="08012345678" />
           </div>
           <div class="field">
-            <label for="custAddress">Full Delivery Address & State</label>
-            <input type="text" id="custAddress" required placeholder="House/Street, Bus Stop, City, State" />
+            <label for="custAddress">Full Delivery Address & Landmark</label>
+            <input type="text" id="custAddress" required placeholder="House/Street, Bus Stop, Area, State" />
           </div>
           <button type="submit" class="paystack-btn" id="paystackSubmitBtn">
             Pay with Card or Bank Transfer →
@@ -720,13 +783,15 @@
         </form>
         <div class="secure-note">Secured upfront checkout powered by Paystack</div>
       </div>
+
+      <!-- Post-Payment Receipt -->
+      <div id="receiptCard" class="receipt-card"></div>
     </aside>
   </div>
 
   <script>
+    const PAYSTACK_PUBLIC_KEY = 'pk_live_YOUR_PUBLIC_KEY'; // Paste your Paystack Public Key here
     const WHATSAPP_NUMBER = '2349064925577';
-    const FREE_LAGOS_THRESHOLD = 25000;
-    const LAGOS_FEE = 2500;
     const NATIONWIDE_FEE = 5500;
 
     const PRODUCTS = [
@@ -847,20 +912,13 @@
       }
       const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
       const method = methodEl ? methodEl.value : 'lagos';
-      const qualifiesFreeLagos = subtotal >= FREE_LAGOS_THRESHOLD;
-      let delivery = 0;
-      if (count > 0) {
-        if (method === 'lagos') {
-          delivery = qualifiesFreeLagos ? 0 : LAGOS_FEE;
-        } else {
-          delivery = NATIONWIDE_FEE;
-        }
-      }
-      return { count, subtotal, delivery, total: subtotal + delivery, qualifiesFreeLagos, method };
+      const delivery = (count > 0 && method === 'nationwide') ? NATIONWIDE_FEE : 0;
+      return { count, subtotal, delivery, total: subtotal + delivery, method };
     }
 
     window.addToCart = (id) => {
       cart[id] = (cart[id] || 0) + 1;
+      document.getElementById('receiptCard').style.display = 'none';
       syncCartUI();
     };
 
@@ -872,7 +930,7 @@
     };
 
     function syncCartUI() {
-      const { count, subtotal, delivery, total, qualifiesFreeLagos } = getCartTotals();
+      const { count, subtotal, delivery, total, method } = getCartTotals();
 
       const btn = document.getElementById('floatingCheckoutBtn');
       if (count > 0) {
@@ -913,13 +971,9 @@
         `;
       }).join('');
 
-      document.getElementById('lagosFeeLabel').innerHTML = qualifiesFreeLagos
-        ? '<span class="free-tag">FREE</span>'
-        : fmt(LAGOS_FEE);
-
       document.getElementById('subtotalText').textContent = fmt(subtotal);
-      document.getElementById('deliveryText').innerHTML = delivery === 0
-        ? '<span class="free-tag">FREE</span>'
+      document.getElementById('deliveryText').textContent = method === 'lagos'
+        ? 'Paid on arrival (Bolt/inDrive)'
         : fmt(delivery);
       document.getElementById('grandTotalText').textContent = fmt(total);
       document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} via Paystack →`;
@@ -969,9 +1023,81 @@
 
     document.getElementById('searchInput').oninput = renderGrid;
 
+    // Step 5: Paystack Upfront Checkout
     document.getElementById('checkoutForm').onsubmit = (e) => {
       e.preventDefault();
-      alert('Paystack upfront payment connects next in Step 5!');
+      const { count, total, method } = getCartTotals();
+      if (count === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const deliveryLabel = method === 'lagos'
+        ? 'Lagos Same-Day (Bolt/inDrive - Pay rider on arrival)'
+        : 'Nationwide Dispatch (₦5,500 paid)';
+
+      const itemsSummary = Object.entries(cart)
+        .map(([id, qty]) => `${PRODUCTS.find(p => p.id === id).name} x${qty}`)
+        .join(', ');
+
+      const handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email,
+        amount: total * 100, // Paystack expects kobo
+        currency: 'NGN',
+        ref: 'FG_' + Date.now(),
+        metadata: {
+          custom_fields: [
+            { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
+            { display_name: 'Phone / WhatsApp', variable_name: 'phone', value: phone },
+            { display_name: 'Delivery Method', variable_name: 'delivery_method', value: deliveryLabel },
+            { display_name: 'Delivery Address', variable_name: 'address', value: address },
+            { display_name: 'Items Ordered', variable_name: 'items', value: itemsSummary }
+          ]
+        },
+        callback: function(response) {
+          // Track completed payment if TikTok Pixel is loaded (Step 6)
+          if (window.ttq) {
+            ttq.track('CompletePayment', {
+              value: total,
+              currency: 'NGN',
+              content_type: 'product'
+            });
+          }
+
+          const waReceiptText = encodeURIComponent(
+            `NEW PAID ORDER (${response.reference})\n` +
+            `Items: ${itemsSummary}\n` +
+            `Amount Paid: ${fmt(total)}\n` +
+            `Delivery: ${deliveryLabel}\n` +
+            `Name: ${name}\n` +
+            `Phone: ${phone}\n` +
+            `Address: ${address}`
+          );
+
+          cart = {};
+          syncCartUI();
+
+          const receiptCard = document.getElementById('receiptCard');
+          receiptCard.style.display = 'block';
+          receiptCard.innerHTML = `
+            <div class="receipt-check">✓</div>
+            <h3>Payment Confirmed!</h3>
+            <div class="receipt-meta">
+              Reference: <strong>${response.reference}</strong><br/>
+              Amount Paid: <strong>${fmt(total)}</strong><br/>
+              ${method === 'lagos' ? 'Reminder: Rider fee (Bolt/inDrive) is paid upon delivery.' : 'Nationwide dispatch fee included.'}
+            </div>
+            <a class="receipt-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waReceiptText}" target="_blank" rel="noopener noreferrer">
+              Send Order Details to WhatsApp →
+            </a>
+          `;
+        },
+        onClose: function() {}
+      });
+
+      handler.openIframe();
     };
 
     renderPills();
