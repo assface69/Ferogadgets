@@ -7,7 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Paystack Inline SDK -->
   <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <!-- TikTok Pixel Base Code (Replace YOUR_TIKTOK_PIXEL_ID when ready for ads) -->
+  <script>
+    const TIKTOK_PIXEL_ID = 'YOUR_TIKTOK_PIXEL_ID';
+    if (TIKTOK_PIXEL_ID && TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var i=document.createElement("script");i.type="text/javascript",i.async=!0,i.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(i,a)};
+        ttq.load(TIKTOK_PIXEL_ID);
+        ttq.page();
+      }(window, document, 'ttq');
+    }
+  </script>
+
   <style>
     :root {
       --bg: #fafafa;
@@ -41,7 +55,7 @@
       padding-bottom: 110px;
     }
 
-    /* Top Minimal Nav */
+    /* Sticky Top Nav */
     .top-nav {
       position: sticky;
       top: 0;
@@ -99,10 +113,10 @@
       cursor: pointer;
     }
 
-    /* Scroll-Driven Interactive Showcase Hero (Video-Inspired) */
+    /* Scroll-Driven Interactive Showcase Hero */
     .hero-scroll-track {
       position: relative;
-      height: 210vh; /* Gives smooth scroll room to scrub through slides */
+      height: 210vh;
       background: var(--hero-bg);
       border-bottom: 1px solid var(--border);
     }
@@ -897,7 +911,7 @@
     </div>
   </nav>
 
-  <!-- Scroll-Driven Storyboard Hero (Video-Inspired) -->
+  <!-- Scroll-Driven Storyboard Hero -->
   <section id="showcase" class="hero-scroll-track">
     <div class="hero-sticky">
       <div>
@@ -1051,11 +1065,11 @@
   </div>
 
   <script>
-    const PAYSTACK_PUBLIC_KEY = 'pk_live_YOUR_PUBLIC_KEY'; // Paste your Paystack Public Key here
+    const PAYSTACK_PUBLIC_KEY = 'pk_live_d6271ed67839534fe43a538a3217dc2d6f270405';
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
 
-    // 1. Showcase Storyboard Slides (Video-Style Scroll & Swipe Hero)
+    // 1. Showcase Storyboard Slides (Edit images/copy anytime)
     const HERO_SLIDES = [
       {
         eyebrow: 'FEROGADGETS • FLAGSHIP SERIES',
@@ -1083,7 +1097,7 @@
       }
     ];
 
-    // 2. Full Product Catalogue
+    // 2. Full Product Catalogue (Edit items, prices & image filenames anytime)
     const PRODUCTS = [
       {
         id: 'cyclone-cooler',
@@ -1140,7 +1154,6 @@
     let cart = {};
     const fmt = (n) => '₦' + Number(n).toLocaleString('en-NG');
 
-    // Hero Showcase Logic
     function renderHeroSlide(idx) {
       activeSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
       const slide = HERO_SLIDES[activeSlide];
@@ -1169,7 +1182,6 @@
     document.getElementById('heroPrev').onclick = () => renderHeroSlide(activeSlide - 1);
     document.getElementById('heroNext').onclick = () => renderHeroSlide(activeSlide + 1);
 
-    // Scrub through slides smoothly as user scrolls through the hero track
     const heroTrack = document.getElementById('showcase');
     window.addEventListener('scroll', () => {
       const rect = heroTrack.getBoundingClientRect();
@@ -1182,7 +1194,6 @@
       }
     }, { passive: true });
 
-    // Catalogue & Cart Logic
     function renderPills() {
       const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
       const pillsEl = document.getElementById('categoryPills');
@@ -1250,6 +1261,10 @@
     window.addToCart = (id) => {
       cart[id] = (cart[id] || 0) + 1;
       document.getElementById('receiptCard').style.display = 'none';
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (window.ttq && prod) {
+        ttq.track('AddToCart', { content_id: prod.id, content_name: prod.name, value: prod.price, currency: 'NGN' });
+      }
       syncCartUI();
     };
 
@@ -1317,6 +1332,9 @@
     window.openProductSheet = (id) => {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      if (window.ttq) {
+        ttq.track('ViewContent', { content_id: p.id, content_name: p.name, value: p.price, currency: 'NGN' });
+      }
       const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Ferogadgets, I have a question about ${p.name} (${fmt(p.price)}).`)}`;
 
       sheetContent.innerHTML = `
@@ -1342,7 +1360,14 @@
     sheetBackdrop.onclick = (e) => { if (e.target === sheetBackdrop) closeProductSheet(); };
 
     const cartBackdrop = document.getElementById('cartBackdrop');
-    const openCart = () => { syncCartUI(); cartBackdrop.classList.add('open'); };
+    const openCart = () => {
+      syncCartUI();
+      cartBackdrop.classList.add('open');
+      const { total } = getCartTotals();
+      if (window.ttq && total > 0) {
+        ttq.track('InitiateCheckout', { value: total, currency: 'NGN' });
+      }
+    };
     document.getElementById('floatingCheckoutBtn').onclick = openCart;
     document.getElementById('navCartBtn').onclick = openCart;
     document.getElementById('closeCartBtn').onclick = () => cartBackdrop.classList.remove('open');
