@@ -1063,7 +1063,7 @@
     </aside>
   </div>
 
-  <script>
+ <script>
     const PAYSTACK_PUBLIC_KEY = 'pk_live_d6271ed67839534fe43a538a3217dc2d6f270405';
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
@@ -1210,7 +1210,7 @@
         id: 'pro-sleeves',
         name: 'Dagel Pro Edition Gaming Finger Sleeves',
         category: 'Sleeves',
-        price: 250,
+        price: 2500,
         oldPrice: 3500,
         badge: 'TOP ADD-ON',
         rating: '4.9',
@@ -1220,10 +1220,77 @@
       }
     ];
 
+    // =========================================================
+    // UNIFIED TIKTOK PIXEL TRACKING HELPER (FEROGADGETS)
+    // =========================================================
+    function formatNigerianPhoneE164(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('234')) return '+' + digits;
+      if (digits.startsWith('0')) return '+234' + digits.slice(1);
+      return '+234' + digits;
+    }
+
+    function identifyTikTokCustomer(email, phone, externalId) {
+      if (typeof ttq === 'undefined' || typeof ttq.identify !== 'function') return;
+      const payload = {};
+      if (email) payload.email = String(email).trim().toLowerCase();
+      const formattedPhone = formatNigerianPhoneE164(phone);
+      if (formattedPhone) payload.phone_number = formattedPhone;
+      if (externalId) payload.external_id = String(externalId).trim();
+      if (Object.keys(payload).length > 0) {
+        ttq.identify(payload);
+      }
+    }
+
+    function trackTikTokEvent(eventName, items = [], totalValue = 0, eventId = '') {
+      if (typeof ttq === 'undefined') return;
+
+      const formattedContents = items.map(item => ({
+        content_id: String(item.id || item.name),
+        content_type: 'product',
+        content_name: item.name,
+        quantity: Number(item.qty || item.quantity || 1),
+        price: Number(item.price || 0)
+      }));
+
+      const calculatedValue = Number(totalValue) || formattedContents.reduce(
+        (sum, item) => sum + (item.price * item.quantity),
+        0
+      );
+
+      const eventPayload = {
+        contents: formattedContents,
+        value: calculatedValue,
+        currency: 'NGN'
+      };
+
+      if (formattedContents.length === 1) {
+        eventPayload.content_id = formattedContents[0].content_id;
+        eventPayload.content_type = 'product';
+        eventPayload.content_name = formattedContents[0].content_name;
+      }
+
+      if (eventId) {
+        ttq.track(eventName, eventPayload, { event_id: String(eventId) });
+      } else {
+        ttq.track(eventName, eventPayload);
+      }
+    }
+
     let activeSlide = 0;
     let activeCategory = 'All';
     let cart = {};
     const fmt = (n) => '₦' + Number(n).toLocaleString('en-NG');
+
+    function getCartItemsWithQty() {
+      return Object.entries(cart)
+        .map(([id, qty]) => {
+          const prod = PRODUCTS.find(p => p.id === id);
+          return prod ? { ...prod, qty } : null;
+        })
+        .filter(Boolean);
+    }
 
     function renderHeroSlide(idx) {
       activeSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
@@ -1255,7 +1322,6 @@
     document.getElementById('heroPrev').onclick = () => renderHeroSlide(activeSlide - 1);
     document.getElementById('heroNext').onclick = () => renderHeroSlide(activeSlide + 1);
 
-    // Horizontal swipe support for touch & mouse drag on the showcase stage
     const heroStage = document.getElementById('heroStage');
     let pointerStartX = null;
 
@@ -1344,9 +1410,7 @@
       if (!prod) return;
       cart[id] = (cart[id] || 0) + 1;
       document.getElementById('receiptCard').style.display = 'none';
-      if (window.ttq) {
-        ttq.track('AddToCart', { content_id: prod.id, content_name: prod.name, value: prod.price, currency: 'NGN' });
-      }
+      trackTikTokEvent('AddToCart', [prod], prod.price);
       syncCartUI();
     };
 
@@ -1415,9 +1479,7 @@
     window.openProductSheet = (id) => {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      if (window.ttq) {
-        ttq.track('ViewContent', { content_id: p.id, content_name: p.name, value: p.price, currency: 'NGN' });
-      }
+      trackTikTokEvent('ViewContent', [p], p.price);
       const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Ferogadgets, I have a question about ${p.name} (${fmt(p.price)}).`)}`;
 
       sheetContent.innerHTML = `
@@ -1446,10 +1508,6 @@
     const openCart = () => {
       syncCartUI();
       cartBackdrop.classList.add('open');
-      const { total } = getCartTotals();
-      if (window.ttq && total > 0) {
-        ttq.track('InitiateCheckout', { value: total, currency: 'NGN' });
-      }
     };
     document.getElementById('floatingCheckoutBtn').onclick = openCart;
     document.getElementById('navCartBtn').onclick = openCart;
@@ -1464,31 +1522,33 @@
 
     document.getElementById('checkoutForm').onsubmit = (e) => {
       e.preventDefault();
-      const { count, total, method } = getCartTotals();
+      const { count, subtotal, total, method } = getCartTotals();
       if (count === 0) return;
+
+      const checkoutItems = getCartItemsWithQty();
 
       const name = document.getElementById('custName').value.trim();
       const email = document.getElementById('custEmail').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
+      const orderRef = 'FG_' + Date.now();
       const deliveryLabel = method === 'lagos'
         ? 'Lagos Same-Day (Bolt/inDrive - Pay rider on arrival)'
         : 'Nationwide Dispatch (₦5,500 paid)';
 
-      const itemsSummary = Object.entries(cart)
-        .map(([id, qty]) => {
-          const prod = PRODUCTS.find(p => p.id === id);
-          return prod ? `${prod.name} x${qty}` : null;
-        })
-        .filter(Boolean)
+      const itemsSummary = checkoutItems
+        .map(prod => `${prod.name} x${prod.qty}`)
         .join(', ');
+
+      identifyTikTokCustomer(email, phone, email || phone);
+      trackTikTokEvent('InitiateCheckout', checkoutItems, total, orderRef + '_init');
 
       const handler = PaystackPop.setup({
         key: PAYSTACK_PUBLIC_KEY,
         email,
         amount: total * 100,
         currency: 'NGN',
-        ref: 'FG_' + Date.now(),
+        ref: orderRef,
         metadata: {
           custom_fields: [
             { display_name: 'Customer Name', variable_name: 'customer_name', value: name },
@@ -1499,9 +1559,8 @@
           ]
         },
         callback: function(response) {
-          if (window.ttq) {
-            ttq.track('CompletePayment', { value: total, currency: 'NGN', content_type: 'product' });
-          }
+          identifyTikTokCustomer(email, phone, email || phone);
+          trackTikTokEvent('CompletePayment', checkoutItems, total, response.reference);
 
           const waReceiptText = encodeURIComponent(
             `NEW PAID ORDER (${response.reference})\n` +
