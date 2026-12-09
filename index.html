@@ -10,10 +10,10 @@
   <!-- Paystack Inline SDK -->
   <script src="https://js.paystack.co/v1/inline.js"></script>
 
-  <!-- TikTok Pixel Base Code (Replace YOUR_TIKTOK_PIXEL_ID when ready for ads) -->
+  <!-- TikTok Pixel Base Code -->
   <script>
-   const TIKTOK_PIXEL_ID = 'DCAMBCBC77U7K0UGCG8G';
-    
+    const TIKTOK_PIXEL_ID = 'DCAMBCBC77U7K0UGCG8G';
+
     if (TIKTOK_PIXEL_ID && TIKTOK_PIXEL_ID !== 'YOUR_TIKTOK_PIXEL_ID') {
       !function (w, d, t) {
         w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var i=document.createElement("script");i.type="text/javascript",i.async=!0,i.src=r+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(i,a)};
@@ -114,27 +114,21 @@
       cursor: pointer;
     }
 
-    /* Scroll-Driven Interactive Showcase Hero */
-    .hero-scroll-track {
-      position: relative;
-      height: 210vh;
+    /* Horizontal Showcase Carousel */
+    .hero-carousel {
       background: var(--hero-bg);
       border-bottom: 1px solid var(--border);
+      padding: 28px 16px 26px;
     }
 
-    .hero-sticky {
-      position: sticky;
-      top: 53px;
-      height: calc(100vh - 53px);
-      max-height: 680px;
-      min-height: 460px;
+    .hero-carousel-inner {
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 28px 16px 26px;
-      overflow: hidden;
       text-align: center;
+      gap: 14px;
     }
 
     .hero-eyebrow {
@@ -146,41 +140,42 @@
     }
 
     .hero-headline {
-      font-size: clamp(28px, 6vw, 52px);
+      font-size: clamp(28px, 6vw, 48px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
       margin-top: 8px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     .hero-subcopy {
       font-size: 13.5px;
       color: var(--text-muted);
-      max-width: 420px;
+      max-width: 440px;
       margin: 8px auto 0;
       line-height: 1.45;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.25s ease;
     }
 
     .hero-stage {
       position: relative;
       width: 100%;
       max-width: 520px;
-      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 10px 0;
+      margin: 6px 0;
+      touch-action: pan-y;
+      user-select: none;
     }
 
     .hero-slide-img {
-      width: min(68vw, 310px);
-      height: min(68vw, 310px);
+      width: min(68vw, 290px);
+      height: min(68vw, 290px);
       object-fit: cover;
       border-radius: 26px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
       background: var(--surface);
     }
 
@@ -192,13 +187,14 @@
       height: 38px;
       border-radius: 50%;
       border: 1px solid rgba(0, 0, 0, 0.12);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
-      font-size: 16px;
+      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      z-index: 2;
     }
     .hero-arrow.prev { left: 4px; }
     .hero-arrow.next { right: 4px; }
@@ -235,6 +231,8 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .hero-primary-btn {
@@ -912,30 +910,30 @@
     </div>
   </nav>
 
-  <!-- Scroll-Driven Storyboard Hero -->
-  <section id="showcase" class="hero-scroll-track">
-    <div class="hero-sticky">
+  <!-- Horizontal Showcase Carousel -->
+  <section id="showcase" class="hero-carousel" aria-label="Featured Gaming Gear Carousel">
+    <div class="hero-carousel-inner">
       <div>
-        <div class="hero-eyebrow" id="heroEyebrow">FEROGADGETS • FLAGSHIP SERIES</div>
-        <h1 class="hero-headline" id="heroHeadline">BUILT TO COOL.</h1>
-        <p class="hero-subcopy" id="heroSubcopy">Sub-zero semiconductor cooling engineered to lock your FPS at 120 during ranked matches.</p>
+        <div class="hero-eyebrow" id="heroEyebrow">NEW ARRIVAL • MAGSAFE + CLIP</div>
+        <h1 class="hero-headline" id="heroHeadline">MEMO CX26 Magnetic Cooler</h1>
+        <p class="hero-subcopy" id="heroSubcopy">Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.</p>
       </div>
 
-      <div class="hero-stage">
-        <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">‹</button>
+      <div class="hero-stage" id="heroStage">
+        <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous featured slide">‹</button>
         <img
           id="heroSlideImg"
           class="hero-slide-img"
-          src="https://placehold.co/600x600/ffffff/111111?text=01+Semiconductor+Core"
-          alt="Ferogadgets Showcase"
+          src="./cx26.JPG"
+          alt="MEMO CX26 Magnetic Cooler"
         />
-        <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next slide">›</button>
+        <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next featured slide">›</button>
       </div>
 
       <div class="hero-controls">
         <div class="hero-dots" id="heroDots"></div>
         <div class="hero-cta-row">
-          <button type="button" id="heroQuickAddBtn" class="hero-primary-btn">Add Featured • ₦12,500</button>
+          <button type="button" id="heroQuickAddBtn" class="hero-primary-btn">Add Featured • ₦28,000</button>
           <a href="#catalogue" class="hero-secondary-btn">Browse All</a>
         </div>
       </div>
@@ -1070,7 +1068,7 @@
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
 
-    // 1. Showcase Storyboard Slides
+    // 1. Horizontal Showcase Slides
     const HERO_SLIDES = [
       {
         id: 'cx26',
@@ -1257,17 +1255,24 @@
     document.getElementById('heroPrev').onclick = () => renderHeroSlide(activeSlide - 1);
     document.getElementById('heroNext').onclick = () => renderHeroSlide(activeSlide + 1);
 
-    const heroTrack = document.getElementById('showcase');
-    window.addEventListener('scroll', () => {
-      const rect = heroTrack.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      if (scrollable <= 0) return;
-      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 0.999);
-      const targetSlide = Math.floor(progress * HERO_SLIDES.length);
-      if (targetSlide !== activeSlide) {
-        renderHeroSlide(targetSlide);
+    // Horizontal swipe support for touch & mouse drag on the showcase stage
+    const heroStage = document.getElementById('heroStage');
+    let pointerStartX = null;
+
+    heroStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.hero-arrow')) return;
+      pointerStartX = e.clientX;
+    });
+
+    heroStage.addEventListener('pointerup', (e) => {
+      if (pointerStartX === null) return;
+      const deltaX = e.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(deltaX) > 40) {
+        if (deltaX < 0) renderHeroSlide(activeSlide + 1);
+        else renderHeroSlide(activeSlide - 1);
       }
-    }, { passive: true });
+    });
 
     function renderPills() {
       const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
