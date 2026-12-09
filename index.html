@@ -1070,189 +1070,155 @@
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
 
-    // 1. Showcase Storyboard Slides (Edit images/copy anytime)
-   const HERO_SLIDES = [
-  {
-    id: 'cx26',
-    badge: 'NEW ARRIVAL • MAGSAFE + CLIP',
-    title: 'MEMO CX26 Magnetic Cooler',
-    sub: 'Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.',
-    price: 28000,
-    oldPrice: 34000,
-    img: './cx26.JPG'
-  },
-  {
-    id: 'cx05',
-    badge: '30W PRO TABLET COOLING',
-    title: 'MEMO CX05 30W iPad Cooler',
-    sub: 'Heavy-duty 30W overfrequency cooling built for iPads & gaming tablets.',
-    price: 35000,
-    oldPrice: 42000,
-    img: './cx05.JPG'
-  },
-  {
-    id: 'edc-pro',
-    badge: 'TOURNAMENT FOOTSTEP AUDIO',
-    title: 'KZ EDC Pro Gaming IEM',
-    sub: 'Pinpoint directional footstep clarity with detachable braided cable.',
-    price: 15000,
-    oldPrice: 18500,
-    img: './edcPro.JPG'
-  }
-];
+    // 1. Showcase Storyboard Slides
+    const HERO_SLIDES = [
+      {
+        id: 'cx26',
+        eyebrow: 'NEW ARRIVAL • MAGSAFE + CLIP',
+        headline: 'MEMO CX26 Magnetic Cooler',
+        subcopy: 'Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.',
+        cta: 'Add Featured • ₦28,000',
+        img: './cx26.JPG'
+      },
+      {
+        id: 'cx05',
+        eyebrow: '30W PRO TABLET COOLING',
+        headline: 'MEMO CX05 30W iPad Cooler',
+        subcopy: 'Heavy-duty 30W overfrequency cooling built for iPads & gaming tablets.',
+        cta: 'Add Featured • ₦35,000',
+        img: './cx05.JPG'
+      },
+      {
+        id: 'edc-pro',
+        eyebrow: 'TOURNAMENT FOOTSTEP AUDIO',
+        headline: 'KZ EDC Pro Gaming IEM',
+        subcopy: 'Pinpoint directional footstep clarity with detachable braided cable.',
+        cta: 'Add Featured • ₦15,000',
+        img: './edcPro.JPG'
+      }
+    ];
 
-const PRODUCTS = [
-  {
-    id: 'cx26',
-    name: 'MEMO CX26 Magnetic Phone Cooler',
-    category: 'Coolers',
-    price: 28000,
-    oldPrice: 34000,
-    badge: 'HOT',
-    img: './cx26.JPG',
-    desc: 'High-speed magnetic semiconductor cooler with RGB fan, Type-C cord, magnetic sticky plate, and detachable clips for non-MagSafe phones.'
-  },
-  {
-    id: 'cx12',
-    name: 'MEMO CX12 Magnetic Cooler (2000mAh Battery)',
-    category: 'Coolers',
-    price: 25000,
-    oldPrice: 30000,
-    badge: 'WIRELESS',
-    img: './cx12.JPG',
-    desc: 'Play wire-free with the detachable 2000mAh battery pack or plug in via Type-C. Includes magnetic sticky plate for non-MagSafe devices.'
-  },
-  {
-    id: 'cx07',
-    name: 'MEMO CX07 15W Magnetic Phone Cooler',
-    category: 'Coolers',
-    price: 19500,
-    oldPrice: 24000,
-    badge: '15W',
-    img: './cx07.JPG',
-    desc: '15W rapid magnetic cooling with dual back clips, sticky plate, Type-C cable, and a cleaning brush to keep airflow unobstructed.'
-  },
-  {
-    id: 'cx20',
-    name: 'MEMO CX20 Magnetic Phone Cooler',
-    category: 'Coolers',
-    price: 15000,
-    oldPrice: 19000,
-    badge: 'BEST VALUE',
-    img: './cx20.JPG',
-    desc: 'Compact dual-purpose magnetic & clip-on cooler with Type-C cable and magnetic sticky plate—stops overheating during ranked matches.'
-  },
-  {
-    id: 'cx05',
-    name: 'MEMO CX05 30W iPad / Tablet Magnetic Cooler',
-    category: 'Coolers',
-    price: 35000,
-    oldPrice: 42000,
-    badge: '30W PRO',
-    img: './cx05.JPG',
-    desc: '30W overfrequency cooling engineered for iPads and tablets, complete with oversized magnetic plate, tablet clips, and red Type-C cable.'
-  },
-  {
-    id: 'edc-pro',
-    name: 'KZ EDC Pro In-Ear Monitor (IEM)',
-    category: 'Audio',
-    price: 15000,
-    oldPrice: 18500,
-    badge: 'PRO AUDIO',
-    img: './edcPro.JPG',
-    desc: 'Zero-latency wired gaming IEM with crisp directional imaging for footsteps and gunshots, paired with a detachable copper cable.'
-  },
-  {
-    id: 'splitter-2in1',
-    name: '2-in-1 Type-C to 3.5mm Charge & Play Adapter',
-    category: 'Audio',
-    price: 9000,
-    oldPrice: 11500,
-    badge: 'CHARGE + AUDIO',
-    img: './splitter2in1typeC.JPG',
-    desc: 'Fast-charge your phone while using wired 3.5mm earphones or IEMs simultaneously with zero audio static.'
-  },
-  {
-    id: 'typec-splitter',
-    name: 'Type-C to 3.5mm Gaming Audio Adapter',
-    category: 'Audio',
-    price: 5000,
-    oldPrice: 6500,
-    badge: '',
-    img: './typeCsplitter.JPG',
-    desc: 'Braided Type-C to 3.5mm audio dongle for clean, lag-free wired headset and IEM sound on Type-C phones.'
-  },
-  {
-    id: 'gloves',
-    name: 'E-Sports Gaming Gloves (Thumb & Index)',
-    category: 'Controls',
-    price: 4500,
-    oldPrice: 6000,
-    badge: 'ANTI-SWEAT',
-    img: './gloves.JPG',
-    desc: 'Breathable e-sports gaming gloves with conductive silver-fiber thumb and index fingertips for sweat-free claw and thumb control.'
-  },
-  {
-    id: 'pro-sleeves',
-    name: 'Dagel Pro Edition Gaming Finger Sleeves',
-    category: 'Controls',
-    price: 2500,
-    oldPrice: 3500,
-    badge: 'TOP ADD-ON',
-    img: './proSleeves.JPG',
-    desc: 'Ultra-thin silver-fiber Dagel Pro finger sleeves for frictionless aim tracking and zero screen drag.'
-  }
-];
-
-    // 2. Full Product Catalogue (Edit items, prices & image filenames anytime)
+    // 2. Full Product Catalogue
     const PRODUCTS = [
       {
-        id: 'cyclone-cooler',
-        name: 'Cyclone X Semiconductor Phone Cooler',
-        category: 'Phone Coolers',
-        price: 12500,
-        oldPrice: 16500,
-        badge: '15% OFF',
+        id: 'cx26',
+        name: 'MEMO CX26 Magnetic Phone Cooler',
+        category: 'Coolers',
+        price: 28000,
+        oldPrice: 34000,
+        badge: 'HOT',
         rating: '4.9',
-        reviews: 92,
-        desc: 'Instant Peltier cooling plate with digital temperature display. Stops frame drops and overheating during intense ranked matches.',
-        img: 'https://placehold.co/500x500/f4f4f5/111111?text=Phone+Cooler'
+        reviews: 84,
+        img: './cx26.JPG',
+        desc: 'High-speed magnetic semiconductor cooler with RGB fan, Type-C cord, magnetic sticky plate, and detachable clips for non-MagSafe phones.'
       },
       {
-        id: 'thumb-sleeves',
-        name: 'Silver Fiber Thumb Sleeves (6-Pack)',
-        category: 'Thumb Sleeves',
-        price: 3500,
-        oldPrice: 4500,
-        badge: 'BESTSELLER',
+        id: 'cx12',
+        name: 'MEMO CX12 Magnetic Cooler (2000mAh Battery)',
+        category: 'Coolers',
+        price: 25000,
+        oldPrice: 30000,
+        badge: 'WIRELESS',
         rating: '4.8',
-        reviews: 140,
-        desc: 'Ultra-thin 24-needle silver fiber weave for zero-drag aim, sweat protection, and consistent screen response.',
-        img: 'https://placehold.co/500x500/f4f4f5/111111?text=Thumb+Sleeves'
+        reviews: 62,
+        img: './cx12.JPG',
+        desc: 'Play wire-free with the detachable 2000mAh battery pack or plug in via Type-C. Includes magnetic sticky plate for non-MagSafe devices.'
       },
       {
-        id: 'tablet-cooler',
-        name: 'Magnetic Pro Tablet Cooler',
-        category: 'Tablet Coolers',
+        id: 'cx07',
+        name: 'MEMO CX07 15W Magnetic Phone Cooler',
+        category: 'Coolers',
         price: 19500,
         oldPrice: 24000,
-        badge: '',
-        rating: '4.9',
-        reviews: 48,
-        desc: 'Wide-surface magnetic cooling pad engineered for iPads and Android gaming tablets.',
-        img: 'https://placehold.co/500x500/f4f4f5/111111?text=Tablet+Cooler'
+        badge: '15W',
+        rating: '4.8',
+        reviews: 51,
+        img: './cx07.JPG',
+        desc: '15W rapid magnetic cooling with dual back clips, sticky plate, Type-C cable, and a cleaning brush to keep airflow unobstructed.'
       },
       {
-        id: 'gaming-iem',
-        name: 'Low-Latency Gaming In-Ear Monitors',
+        id: 'cx20',
+        name: 'MEMO CX20 Magnetic Phone Cooler',
+        category: 'Coolers',
+        price: 15000,
+        oldPrice: 19000,
+        badge: 'BEST VALUE',
+        rating: '4.7',
+        reviews: 95,
+        img: './cx20.JPG',
+        desc: 'Compact dual-purpose magnetic & clip-on cooler with Type-C cable and magnetic sticky plate—stops overheating during ranked matches.'
+      },
+      {
+        id: 'cx05',
+        name: 'MEMO CX05 30W iPad / Tablet Magnetic Cooler',
+        category: 'Coolers',
+        price: 35000,
+        oldPrice: 42000,
+        badge: '30W PRO',
+        rating: '4.9',
+        reviews: 39,
+        img: './cx05.JPG',
+        desc: '30W overfrequency cooling engineered for iPads and tablets, complete with oversized magnetic plate, tablet clips, and red Type-C cable.'
+      },
+      {
+        id: 'edc-pro',
+        name: 'KZ EDC Pro In-Ear Monitor (IEM)',
         category: 'Audio',
-        price: 16000,
-        oldPrice: 20000,
-        badge: 'NEW',
+        price: 15000,
+        oldPrice: 18500,
+        badge: 'PRO AUDIO',
+        rating: '4.9',
+        reviews: 73,
+        img: './edcPro.JPG',
+        desc: 'Zero-latency wired gaming IEM with crisp directional imaging for footsteps and gunshots, paired with a detachable copper cable.'
+      },
+      {
+        id: 'splitter-2in1',
+        name: '2-in-1 Type-C to 3.5mm Charge & Play Adapter',
+        category: 'Audio',
+        price: 9000,
+        oldPrice: 11500,
+        badge: 'CHARGE + AUDIO',
         rating: '4.8',
-        reviews: 34,
-        desc: 'Tuned for pinpoint footstep separation and directional audio cues with lightweight ergonomic shells.',
-        img: 'https://placehold.co/500x500/f4f4f5/111111?text=Gaming+IEM'
+        reviews: 44,
+        img: './splitter2in1typeC.JPG',
+        desc: 'Fast-charge your phone while using wired 3.5mm earphones or IEMs simultaneously with zero audio static.'
+      },
+      {
+        id: 'typec-splitter',
+        name: 'Type-C to 3.5mm Gaming Audio Adapter',
+        category: 'Audio',
+        price: 5000,
+        oldPrice: 6500,
+        badge: '',
+        rating: '4.7',
+        reviews: 29,
+        img: './typeCsplitter.JPG',
+        desc: 'Braided Type-C to 3.5mm audio dongle for clean, lag-free wired headset and IEM sound on Type-C phones.'
+      },
+      {
+        id: 'gloves',
+        name: 'E-Sports Gaming Gloves (Thumb & Index)',
+        category: 'Controls',
+        price: 4500,
+        oldPrice: 6000,
+        badge: 'ANTI-SWEAT',
+        rating: '4.8',
+        reviews: 58,
+        img: './gloves.JPG',
+        desc: 'Breathable e-sports gaming gloves with conductive silver-fiber thumb and index fingertips for sweat-free claw and thumb control.'
+      },
+      {
+        id: 'pro-sleeves',
+        name: 'Dagel Pro Edition Gaming Finger Sleeves',
+        category: 'Controls',
+        price: 2500,
+        oldPrice: 3500,
+        badge: 'TOP ADD-ON',
+        rating: '4.9',
+        reviews: 112,
+        img: './proSleeves.JPG',
+        desc: 'Ultra-thin silver-fiber Dagel Pro finger sleeves for frictionless aim tracking and zero screen drag.'
       }
     ];
 
@@ -1267,18 +1233,20 @@ const PRODUCTS = [
       document.getElementById('heroEyebrow').textContent = slide.eyebrow;
       document.getElementById('heroHeadline').textContent = slide.headline;
       document.getElementById('heroSubcopy').textContent = slide.subcopy;
+
       const imgEl = document.getElementById('heroSlideImg');
       imgEl.style.opacity = '0.35';
       imgEl.style.transform = 'scale(0.95)';
       setTimeout(() => {
         imgEl.src = slide.img;
+        imgEl.alt = slide.headline;
         imgEl.style.opacity = '1';
         imgEl.style.transform = 'scale(1)';
       }, 120);
 
       const quickBtn = document.getElementById('heroQuickAddBtn');
       quickBtn.textContent = slide.cta;
-      quickBtn.onclick = () => addToCart(slide.productId);
+      quickBtn.onclick = () => addToCart(slide.id);
 
       const dotsEl = document.getElementById('heroDots');
       dotsEl.innerHTML = HERO_SLIDES.map((_, i) =>
@@ -1307,6 +1275,7 @@ const PRODUCTS = [
       pillsEl.innerHTML = '';
       categories.forEach(cat => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'pill' + (cat === activeCategory ? ' active' : '');
         btn.textContent = cat;
         btn.onclick = () => {
@@ -1366,10 +1335,11 @@ const PRODUCTS = [
     }
 
     window.addToCart = (id) => {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
       cart[id] = (cart[id] || 0) + 1;
       document.getElementById('receiptCard').style.display = 'none';
-      const prod = PRODUCTS.find(p => p.id === id);
-      if (window.ttq && prod) {
+      if (window.ttq) {
         ttq.track('AddToCart', { content_id: prod.id, content_name: prod.name, value: prod.price, currency: 'NGN' });
       }
       syncCartUI();
@@ -1409,6 +1379,7 @@ const PRODUCTS = [
       detailsSec.style.display = 'block';
       cartListEl.innerHTML = Object.entries(cart).map(([id, qty]) => {
         const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return '';
         return `
           <div class="cart-row">
             <img src="${p.img}" alt="${p.name}" />
@@ -1453,7 +1424,7 @@ const PRODUCTS = [
         </div>
         <div class="rating" style="margin-top:6px;">★ ${p.rating} <span>(${p.reviews} reviews)</span></div>
         <p class="sheet-desc">${p.desc}</p>
-        <button class="sheet-cta" onclick="addToCart('${p.id}'); closeProductSheet();">
+        <button type="button" class="sheet-cta" onclick="addToCart('${p.id}'); closeProductSheet();">
           Add to cart • ${fmt(p.price)}
         </button>
         <a class="sheet-wa" href="${waLink}" target="_blank" rel="noopener noreferrer">
@@ -1500,7 +1471,11 @@ const PRODUCTS = [
         : 'Nationwide Dispatch (₦5,500 paid)';
 
       const itemsSummary = Object.entries(cart)
-        .map(([id, qty]) => `${PRODUCTS.find(p => p.id === id).name} x${qty}`)
+        .map(([id, qty]) => {
+          const prod = PRODUCTS.find(p => p.id === id);
+          return prod ? `${prod.name} x${qty}` : null;
+        })
+        .filter(Boolean)
         .join(', ');
 
       const handler = PaystackPop.setup({
