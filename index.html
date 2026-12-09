@@ -1071,32 +1071,138 @@
     const NATIONWIDE_FEE = 5500;
 
     // 1. Showcase Storyboard Slides (Edit images/copy anytime)
-    const HERO_SLIDES = [
-      {
-        eyebrow: 'FEROGADGETS • FLAGSHIP SERIES',
-        headline: 'BUILT TO COOL.',
-        subcopy: 'Sub-zero semiconductor cooling engineered to lock your FPS at 120 during ranked matches.',
-        img: 'https://placehold.co/600x600/ffffff/111111?text=01+Semiconductor+Core',
-        productId: 'cyclone-cooler',
-        cta: 'Add Cooler • ₦12,500'
-      },
-      {
-        eyebrow: 'ZERO-DRAG PRECISION',
-        headline: 'MADE TO AIM.',
-        subcopy: '24-needle silver fiber thumb sleeves for sweat-proof micro-adjustments and instant flicks.',
-        img: 'https://placehold.co/600x600/ffffff/111111?text=02+Silver+Fiber+Sleeves',
-        productId: 'thumb-sleeves',
-        cta: 'Add Sleeves • ₦3,500'
-      },
-      {
-        eyebrow: 'COMPETITIVE AUDIO',
-        headline: 'TUNED TO WIN.',
-        subcopy: 'Pinpoint footstep separation with zero wireless delay for CODM, PUBG, and Free Fire.',
-        img: 'https://placehold.co/600x600/ffffff/111111?text=03+Pro+Gaming+IEM',
-        productId: 'gaming-iem',
-        cta: 'Add Gaming IEM • ₦16,000'
-      }
-    ];
+   const HERO_SLIDES = [
+  {
+    id: 'cx26',
+    badge: 'NEW ARRIVAL • MAGSAFE + CLIP',
+    title: 'MEMO CX26 Magnetic Cooler',
+    sub: 'Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.',
+    price: 28000,
+    oldPrice: 34000,
+    img: './cx26.JPG'
+  },
+  {
+    id: 'cx05',
+    badge: '30W PRO TABLET COOLING',
+    title: 'MEMO CX05 30W iPad Cooler',
+    sub: 'Heavy-duty 30W overfrequency cooling built for iPads & gaming tablets.',
+    price: 35000,
+    oldPrice: 42000,
+    img: './cx05.JPG'
+  },
+  {
+    id: 'edc-pro',
+    badge: 'TOURNAMENT FOOTSTEP AUDIO',
+    title: 'KZ EDC Pro Gaming IEM',
+    sub: 'Pinpoint directional footstep clarity with detachable braided cable.',
+    price: 15000,
+    oldPrice: 18500,
+    img: './edcPro.JPG'
+  }
+];
+
+const PRODUCTS = [
+  {
+    id: 'cx26',
+    name: 'MEMO CX26 Magnetic Phone Cooler',
+    category: 'Coolers',
+    price: 28000,
+    oldPrice: 34000,
+    badge: 'HOT',
+    img: './cx26.JPG',
+    desc: 'High-speed magnetic semiconductor cooler with RGB fan, Type-C cord, magnetic sticky plate, and detachable clips for non-MagSafe phones.'
+  },
+  {
+    id: 'cx12',
+    name: 'MEMO CX12 Magnetic Cooler (2000mAh Battery)',
+    category: 'Coolers',
+    price: 25000,
+    oldPrice: 30000,
+    badge: 'WIRELESS',
+    img: './cx12.JPG',
+    desc: 'Play wire-free with the detachable 2000mAh battery pack or plug in via Type-C. Includes magnetic sticky plate for non-MagSafe devices.'
+  },
+  {
+    id: 'cx07',
+    name: 'MEMO CX07 15W Magnetic Phone Cooler',
+    category: 'Coolers',
+    price: 19500,
+    oldPrice: 24000,
+    badge: '15W',
+    img: './cx07.JPG',
+    desc: '15W rapid magnetic cooling with dual back clips, sticky plate, Type-C cable, and a cleaning brush to keep airflow unobstructed.'
+  },
+  {
+    id: 'cx20',
+    name: 'MEMO CX20 Magnetic Phone Cooler',
+    category: 'Coolers',
+    price: 15000,
+    oldPrice: 19000,
+    badge: 'BEST VALUE',
+    img: './cx20.JPG',
+    desc: 'Compact dual-purpose magnetic & clip-on cooler with Type-C cable and magnetic sticky plate—stops overheating during ranked matches.'
+  },
+  {
+    id: 'cx05',
+    name: 'MEMO CX05 30W iPad / Tablet Magnetic Cooler',
+    category: 'Coolers',
+    price: 35000,
+    oldPrice: 42000,
+    badge: '30W PRO',
+    img: './cx05.JPG',
+    desc: '30W overfrequency cooling engineered for iPads and tablets, complete with oversized magnetic plate, tablet clips, and red Type-C cable.'
+  },
+  {
+    id: 'edc-pro',
+    name: 'KZ EDC Pro In-Ear Monitor (IEM)',
+    category: 'Audio',
+    price: 15000,
+    oldPrice: 18500,
+    badge: 'PRO AUDIO',
+    img: './edcPro.JPG',
+    desc: 'Zero-latency wired gaming IEM with crisp directional imaging for footsteps and gunshots, paired with a detachable copper cable.'
+  },
+  {
+    id: 'splitter-2in1',
+    name: '2-in-1 Type-C to 3.5mm Charge & Play Adapter',
+    category: 'Audio',
+    price: 9000,
+    oldPrice: 11500,
+    badge: 'CHARGE + AUDIO',
+    img: './splitter2in1typeC.JPG',
+    desc: 'Fast-charge your phone while using wired 3.5mm earphones or IEMs simultaneously with zero audio static.'
+  },
+  {
+    id: 'typec-splitter',
+    name: 'Type-C to 3.5mm Gaming Audio Adapter',
+    category: 'Audio',
+    price: 5000,
+    oldPrice: 6500,
+    badge: '',
+    img: './typeCsplitter.JPG',
+    desc: 'Braided Type-C to 3.5mm audio dongle for clean, lag-free wired headset and IEM sound on Type-C phones.'
+  },
+  {
+    id: 'gloves',
+    name: 'E-Sports Gaming Gloves (Thumb & Index)',
+    category: 'Controls',
+    price: 4500,
+    oldPrice: 6000,
+    badge: 'ANTI-SWEAT',
+    img: './gloves.JPG',
+    desc: 'Breathable e-sports gaming gloves with conductive silver-fiber thumb and index fingertips for sweat-free claw and thumb control.'
+  },
+  {
+    id: 'pro-sleeves',
+    name: 'Dagel Pro Edition Gaming Finger Sleeves',
+    category: 'Controls',
+    price: 2500,
+    oldPrice: 3500,
+    badge: 'TOP ADD-ON',
+    img: './proSleeves.JPG',
+    desc: 'Ultra-thin silver-fiber Dagel Pro finger sleeves for frictionless aim tracking and zero screen drag.'
+  }
+];
 
     // 2. Full Product Catalogue (Edit items, prices & image filenames anytime)
     const PRODUCTS = [
