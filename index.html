@@ -1065,42 +1065,13 @@
   </div>
 
   <!-- Real Customer Proof Strip -->
-  <section id="reviews" class="proof-section" aria-label="Customer Feedback and Deliveries">
+  <section id="reviews" class="proof-section" aria-label="Customer Feedback and Reviews">
     <div class="section-header">
-      <h2>Real Customer Proof</h2>
-      <p>Swipe through verified WhatsApp feedback, Jumia reviews &amp; dispatch handovers</p>
+      <h2>Real Customer Proof (17)</h2>
+      <p>Swipe through verified Jumia reviews &amp; WhatsApp buyer feedback — tap any to zoom</p>
     </div>
 
-    <div class="proof-strip">
-      <div class="proof-card" onclick="openProof('./proof1.JPG')">
-        <img src="./proof1.JPG" alt="WhatsApp buyer feedback screenshot" loading="lazy" />
-        <div class="proof-caption">
-          WhatsApp Buyer Feedback
-          <span>Same-day Lagos delivery</span>
-        </div>
-      </div>
-      <div class="proof-card" onclick="openProof('./proof2.JPG')">
-        <img src="./proof2.JPG" alt="Jumia verified review screenshot" loading="lazy" />
-        <div class="proof-caption">
-          5★ Verified Review
-          <span>Zero lag, instant freeze</span>
-        </div>
-      </div>
-      <div class="proof-card" onclick="openProof('./proof3.JPG')">
-        <img src="./proof3.JPG" alt="Dispatch rider handover photo" loading="lazy" />
-        <div class="proof-caption">
-          Dispatch Handover
-          <span>Tested &amp; sealed before pickup</span>
-        </div>
-      </div>
-      <div class="proof-card" onclick="openProof('./proof4.JPG')">
-        <img src="./proof4.JPG" alt="Customer repeat order screenshot" loading="lazy" />
-        <div class="proof-caption">
-          Verified Customer Chat
-          <span>Nationwide waybill received</span>
-        </div>
-      </div>
-    </div>
+    <div id="proofStrip" class="proof-strip"></div>
   </section>
 
   <!-- 3-Question Mini FAQ -->
@@ -1287,7 +1258,7 @@
         id: 'cx26',
         name: 'MEMO CX26 Magnetic Phone Cooler',
         category: 'Coolers',
-        price: 28000,
+        price: 28015,
         oldPrice: 34000,
         badge: 'HOT',
         rating: '4.9',
@@ -1300,7 +1271,7 @@
         id: 'cx12',
         name: 'MEMO CX12 Magnetic Cooler (2000mAh Battery)',
         category: 'Coolers',
-        price: 25000,
+        price: 25015,
         oldPrice: 30000,
         badge: 'WIRELESS',
         rating: '4.8',
@@ -1313,7 +1284,7 @@
         id: 'cx07',
         name: 'MEMO CX07 15W Magnetic Phone Cooler',
         category: 'Coolers',
-        price: 19500,
+        price: 19515,
         oldPrice: 24000,
         badge: '15W',
         rating: '4.8',
@@ -1326,7 +1297,7 @@
         id: 'cx20',
         name: 'MEMO CX20 Magnetic Phone Cooler',
         category: 'Coolers',
-        price: 15000,
+        price: 15015,
         oldPrice: 19000,
         badge: 'BEST VALUE',
         rating: '4.7',
@@ -1817,6 +1788,26 @@
       document.getElementById('proofLightboxImg').src = src;
       document.getElementById('proofLightbox').classList.add('open');
     };
+
+    // Render all 17 Customer Proof Screenshots (1–3 Jumia, 4–17 WhatsApp)
+    const proofStripEl = document.getElementById('proofStrip');
+    const proofCards = [];
+    for (let i = 1; i <= 17; i++) {
+      const isJumia = i <= 3;
+      const src = `./proof${i}.png`;
+      const title = isJumia ? `Jumia Review #${i}` : `WhatsApp Feedback #${i - 3}`;
+      const sub = isJumia ? 'Verified Jumia buyer' : 'Verified customer chat';
+      proofCards.push(`
+        <div class="proof-card" onclick="openProof('${src}')">
+          <img src="${src}" alt="${title}" loading="lazy" />
+          <div class="proof-caption">
+            ${title}
+            <span>${sub}</span>
+          </div>
+        </div>
+      `);
+    }
+    proofStripEl.innerHTML = proofCards.join('');
 
     renderPills();
     renderGrid();
