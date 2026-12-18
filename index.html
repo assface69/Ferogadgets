@@ -26,7 +26,6 @@
   <style>
     :root {
       --bg: #fafafa;
-      --hero-bg: #f4f2ed;
       --surface: #ffffff;
       --surface-muted: #f4f4f5;
       --text: #09090b;
@@ -114,151 +113,6 @@
       cursor: pointer;
     }
 
-    /* Horizontal Showcase Carousel */
-    .hero-carousel {
-      background: var(--hero-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 16px 26px;
-    }
-
-    .hero-carousel-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .hero-headline {
-      font-size: clamp(28px, 6vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      margin-top: 8px;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .hero-subcopy {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      max-width: 440px;
-      margin: 8px auto 0;
-      line-height: 1.45;
-      transition: opacity 0.25s ease;
-    }
-
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 6px 0;
-      touch-action: pan-y;
-      user-select: none;
-    }
-
-    .hero-slide-img {
-      width: min(68vw, 290px);
-      height: min(68vw, 290px);
-      object-fit: cover;
-      border-radius: 26px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.12);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-      background: var(--surface);
-    }
-
-    .hero-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 2;
-    }
-    .hero-arrow.prev { left: 4px; }
-    .hero-arrow.next { right: 4px; }
-
-    .hero-controls {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-
-    .hero-dot.active {
-      width: 24px;
-      background: var(--primary);
-    }
-
-    .hero-cta-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .hero-primary-btn {
-      background: var(--primary);
-      color: var(--primary-text);
-      border: none;
-      border-radius: 999px;
-      padding: 11px 22px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .hero-secondary-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
     /* Social Proof Bar */
     .social-proof-bar {
       background: var(--primary);
@@ -331,7 +185,7 @@
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 16px 0;
+      padding: 20px 16px 0;
     }
 
     .section-header {
@@ -341,9 +195,9 @@
       margin-bottom: 14px;
     }
 
-    .section-header h2 {
-      font-size: 20px;
-      font-weight: 700;
+    .section-header h1 {
+      font-size: 22px;
+      font-weight: 800;
       letter-spacing: -0.02em;
     }
 
@@ -968,7 +822,6 @@
     <div class="nav-inner">
       <div class="brand-title">Ferogadgets</div>
       <div class="nav-links">
-        <a href="#showcase">Showcase</a>
         <a href="#catalogue">Shop Gear</a>
         <a href="https://wa.me/2349064925577" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
@@ -977,36 +830,6 @@
       </button>
     </div>
   </nav>
-
-  <!-- Horizontal Showcase Carousel -->
-  <section id="showcase" class="hero-carousel" aria-label="Featured Gaming Gear Carousel">
-    <div class="hero-carousel-inner">
-      <div>
-        <div class="hero-eyebrow" id="heroEyebrow">NEW ARRIVAL • MAGSAFE + CLIP</div>
-        <h1 class="hero-headline" id="heroHeadline">MEMO CX26 Magnetic Cooler</h1>
-        <p class="hero-subcopy" id="heroSubcopy">Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.</p>
-      </div>
-
-      <div class="hero-stage" id="heroStage">
-        <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="Previous featured slide">‹</button>
-        <img
-          id="heroSlideImg"
-          class="hero-slide-img"
-          src="./cx26.JPG"
-          alt="MEMO CX26 Magnetic Cooler"
-        />
-        <button type="button" class="hero-arrow next" id="heroNext" aria-label="Next featured slide">›</button>
-      </div>
-
-      <div class="hero-controls">
-        <div class="hero-dots" id="heroDots"></div>
-        <div class="hero-cta-row">
-          <button type="button" id="heroQuickAddBtn" class="hero-primary-btn">Add Featured • ₦28,000</button>
-          <a href="#catalogue" class="hero-secondary-btn">Browse All</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Social Proof Bar -->
   <div class="social-proof-bar" aria-label="Store Trust Highlights">
@@ -1022,7 +845,7 @@
   <!-- Product Catalogue -->
   <div id="catalogue" class="container">
     <div class="section-header">
-      <h2>Gaming Gear Catalogue</h2>
+      <h1>Gaming Gear Catalogue</h1>
       <p>Same-day Lagos dispatch via Bolt/inDrive • Nationwide delivery across Nigeria</p>
     </div>
 
@@ -1154,35 +977,7 @@
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
 
-    // 1. Horizontal Showcase Slides
-    const HERO_SLIDES = [
-      {
-        id: 'cx26',
-        eyebrow: 'NEW ARRIVAL • MAGSAFE + CLIP',
-        headline: 'MEMO CX26 Magnetic Cooler',
-        subcopy: 'Instant semiconductor freeze with MagSafe + clip mount for zero frame drops.',
-        cta: 'Add Featured • ₦28,000',
-        img: './cx26.JPG'
-      },
-      {
-        id: 'cx05',
-        eyebrow: '30W PRO TABLET COOLING',
-        headline: 'MEMO CX05 30W iPad Cooler',
-        subcopy: 'Heavy-duty 30W overfrequency cooling built for iPads & gaming tablets.',
-        cta: 'Add Featured • ₦35,000',
-        img: './cx05.JPG'
-      },
-      {
-        id: 'edc-pro',
-        eyebrow: 'TOURNAMENT FOOTSTEP AUDIO',
-        headline: 'KZ EDC Pro Gaming IEM',
-        subcopy: 'Pinpoint directional footstep clarity with detachable braided cable.',
-        cta: 'Add Featured • ₦15,000',
-        img: './edcPro.JPG'
-      }
-    ];
-
-    // 2. Full Product Catalogue
+    // Full Product Catalogue
     const PRODUCTS = [
       {
         id: 'cx26',
@@ -1364,7 +1159,6 @@
       }
     }
 
-    let activeSlide = 0;
     let activeCategory = 'All';
     let cart = {};
     const fmt = (n) => '₦' + Number(n).toLocaleString('en-NG');
@@ -1377,54 +1171,6 @@
         })
         .filter(Boolean);
     }
-
-    function renderHeroSlide(idx) {
-      activeSlide = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
-      const slide = HERO_SLIDES[activeSlide];
-      document.getElementById('heroEyebrow').textContent = slide.eyebrow;
-      document.getElementById('heroHeadline').textContent = slide.headline;
-      document.getElementById('heroSubcopy').textContent = slide.subcopy;
-
-      const imgEl = document.getElementById('heroSlideImg');
-      imgEl.style.opacity = '0.35';
-      imgEl.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        imgEl.src = slide.img;
-        imgEl.alt = slide.headline;
-        imgEl.style.opacity = '1';
-        imgEl.style.transform = 'scale(1)';
-      }, 120);
-
-      const quickBtn = document.getElementById('heroQuickAddBtn');
-      quickBtn.textContent = slide.cta;
-      quickBtn.onclick = () => addToCart(slide.id);
-
-      const dotsEl = document.getElementById('heroDots');
-      dotsEl.innerHTML = HERO_SLIDES.map((_, i) =>
-        `<button type="button" class="hero-dot ${i === activeSlide ? 'active' : ''}" onclick="renderHeroSlide(${i})" aria-label="Slide ${i + 1}"></button>`
-      ).join('');
-    }
-
-    document.getElementById('heroPrev').onclick = () => renderHeroSlide(activeSlide - 1);
-    document.getElementById('heroNext').onclick = () => renderHeroSlide(activeSlide + 1);
-
-    const heroStage = document.getElementById('heroStage');
-    let pointerStartX = null;
-
-    heroStage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.hero-arrow')) return;
-      pointerStartX = e.clientX;
-    });
-
-    heroStage.addEventListener('pointerup', (e) => {
-      if (pointerStartX === null) return;
-      const deltaX = e.clientX - pointerStartX;
-      pointerStartX = null;
-      if (Math.abs(deltaX) > 40) {
-        if (deltaX < 0) renderHeroSlide(activeSlide + 1);
-        else renderHeroSlide(activeSlide - 1);
-      }
-    });
 
     function renderPills() {
       const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
@@ -1689,7 +1435,6 @@
       handler.openIframe();
     };
 
-    renderHeroSlide(0);
     renderPills();
     renderGrid();
     syncCartUI();
