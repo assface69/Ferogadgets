@@ -155,6 +155,58 @@
       }
     }
 
+    /* Website Exclusive Free Gift Banner */
+    .promo-banner {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .promo-banner strong {
+      color: #78350f;
+    }
+
+    .promo-pill {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Compatibility Line */
+    .compat-line {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+
+    .compat-line strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .compat-badge-sheet {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
     /* 7-Day Warranty / Shield Badge */
     .warranty-badge {
       display: inline-flex;
@@ -195,10 +247,15 @@
       margin-bottom: 14px;
     }
 
-    .section-header h1 {
+    .section-header h1,
+    .section-header h2 {
       font-size: 22px;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
     }
 
     .section-header p {
@@ -353,7 +410,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .price {
@@ -386,26 +443,152 @@
       font-size: 14px;
     }
 
-    /* Floating WhatsApp Button */
-    .wa-float {
-      position: fixed;
-      right: 18px;
-      bottom: 22px;
-      z-index: 45;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background-color: var(--wa-green);
-      color: #ffffff;
+    /* Customer Proof Strip */
+    .proof-section {
+      max-width: 1080px;
+      margin: 34px auto 0;
+      padding: 0 16px;
+    }
+
+    .proof-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 0 10px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .proof-strip::-webkit-scrollbar { display: none; }
+
+    .proof-card {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proof-card img {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+      background: var(--surface-muted);
+    }
+
+    .proof-caption {
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .proof-caption span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Mini FAQ Section */
+    .faq-section {
+      max-width: 1080px;
+      margin: 34px auto 0;
+      padding: 0 16px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
-      text-decoration: none;
-      transition: bottom 0.2s ease, transform 0.15s ease;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .wa-float:active { transform: scale(0.94); }
-    body.has-cart .wa-float { bottom: 84px; }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-answer {
+      padding: 0 16px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1080px;
+      margin: 38px auto 0;
+      padding: 24px 16px 10px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Proof Lightbox */
+    .proof-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .proof-lightbox.open { display: flex; }
+    .proof-lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+      object-fit: contain;
+    }
 
     /* Floating Bottom Checkout Pill */
     .floating-checkout {
@@ -500,7 +683,7 @@
 
     .sheet-cta {
       width: 100%;
-      margin-top: 18px;
+      margin-top: 12px;
       padding: 14px;
       border: none;
       border-radius: 999px;
@@ -509,18 +692,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .sheet-wa {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 500;
     }
 
     /* Slide-Over Cart Drawer */
@@ -588,6 +759,11 @@
       background: var(--surface);
     }
 
+    .cart-row.free-gift-row {
+      background: #f0fdf4;
+      border: 1px dashed #86efac;
+    }
+
     .cart-row img {
       width: 58px;
       height: 58px;
@@ -611,6 +787,21 @@
       font-size: 13.5px;
       font-weight: 700;
       margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .free-gift-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--green);
+      color: #ffffff;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .qty-stepper {
@@ -742,24 +933,29 @@
       border-color: var(--primary);
     }
 
+    .paystack-trust-line {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.35;
+    }
+
     .paystack-btn {
       width: 100%;
-      margin-top: 8px;
+      margin-top: 6px;
       padding: 15px;
       border: none;
       border-radius: 999px;
       background: var(--primary);
       color: var(--primary-text);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .secure-note {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 10px;
     }
 
     .receipt-card {
@@ -823,7 +1019,8 @@
       <div class="brand-title">Ferogadgets</div>
       <div class="nav-links">
         <a href="#catalogue">Shop Gear</a>
-        <a href="https://wa.me/2349064925577" target="_blank" rel="noopener noreferrer">Support</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
       </div>
       <button type="button" id="navCartBtn" class="nav-cart-btn">
         Cart (<span id="navCartCount">0</span>)
@@ -840,6 +1037,11 @@
       <span class="social-proof-dot">•</span>
       <span class="social-proof-item">Same-Day Lagos Dispatch</span>
     </div>
+  </div>
+
+  <!-- Website Exclusive Free Gift Banner -->
+  <div class="promo-banner" role="note">
+    <strong>Website Exclusive:</strong> Free pair of Pro Finger Sleeves (₦2,500 value) added automatically to every cooler order placed on this site.
   </div>
 
   <!-- Product Catalogue -->
@@ -862,19 +1064,96 @@
     <main id="productGrid" class="grid"></main>
   </div>
 
-  <!-- Floating Authentic WhatsApp Button -->
-  <a
-    id="waFloatBtn"
-    class="wa-float"
-    href="https://wa.me/2349064925577?text=Hi%20Ferogadgets%2C%20I%20have%20a%20question%20about%20a%20gadget."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat on WhatsApp"
-  >
-    <svg width="28" height="28" viewBox="0 0 448 512" fill="currentColor">
-      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-    </svg>
-  </a>
+  <!-- Real Customer Proof Strip -->
+  <section id="reviews" class="proof-section" aria-label="Customer Feedback and Deliveries">
+    <div class="section-header">
+      <h2>Real Customer Proof</h2>
+      <p>Swipe through verified WhatsApp feedback, Jumia reviews &amp; dispatch handovers</p>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-card" onclick="openProof('./proof1.JPG')">
+        <img src="./proof1.JPG" alt="WhatsApp buyer feedback screenshot" loading="lazy" />
+        <div class="proof-caption">
+          WhatsApp Buyer Feedback
+          <span>Same-day Lagos delivery</span>
+        </div>
+      </div>
+      <div class="proof-card" onclick="openProof('./proof2.JPG')">
+        <img src="./proof2.JPG" alt="Jumia verified review screenshot" loading="lazy" />
+        <div class="proof-caption">
+          5★ Verified Review
+          <span>Zero lag, instant freeze</span>
+        </div>
+      </div>
+      <div class="proof-card" onclick="openProof('./proof3.JPG')">
+        <img src="./proof3.JPG" alt="Dispatch rider handover photo" loading="lazy" />
+        <div class="proof-caption">
+          Dispatch Handover
+          <span>Tested &amp; sealed before pickup</span>
+        </div>
+      </div>
+      <div class="proof-card" onclick="openProof('./proof4.JPG')">
+        <img src="./proof4.JPG" alt="Customer repeat order screenshot" loading="lazy" />
+        <div class="proof-caption">
+          Verified Customer Chat
+          <span>Nationwide waybill received</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Question Mini FAQ -->
+  <section id="faq" class="faq-section" aria-label="Frequently Asked Questions">
+    <div class="section-header">
+      <h2>Quick Answers</h2>
+      <p>Everything you need to know before ordering</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Does the cooler need to be plugged in?</summary>
+        <div class="faq-answer">
+          Yes, wired models (CX26, CX07, CX20, CX05) stay plugged in via the included Type-C cable for continuous max cooling. If you want wire-free gaming, choose the <strong>MEMO CX12</strong>, which comes with a detachable 2000mAh battery pack.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I pay via Bank Transfer?</summary>
+        <div class="faq-answer">
+          Yes. Tap <strong>Pay via Paystack</strong> at checkout and choose the <strong>Transfer</strong> option to pay instantly from any Nigerian bank app—you get an automatic confirmation receipt right away.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How fast is Lagos delivery?</summary>
+        <div class="faq-answer">
+          Orders placed before 5 PM are dispatched the <strong>same day</strong> via Bolt or inDrive (usually ₦2,500–₦4,500, paid directly to the rider on arrival). Outside Lagos, park/waybill delivery takes 2–3 working days.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer (WhatsApp strictly here) -->
+  <footer class="site-footer">
+    <div>© 2026 Ferogadgets • Tested before dispatch • Lagos, Nigeria</div>
+    <div>
+      Need help with a bulk order?
+      <a
+        class="footer-wa-link"
+        href="https://wa.me/2349064925577?text=Hi%20Ferogadgets%2C%20I%20need%20help%20with%20a%20bulk%20order."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Chat on WhatsApp →
+      </a>
+    </div>
+  </footer>
+
+  <!-- Proof Screenshot Zoom Modal -->
+  <div id="proofLightbox" class="proof-lightbox" onclick="this.classList.remove('open')">
+    <img id="proofLightboxImg" src="" alt="Customer proof enlarged" />
+  </div>
 
   <!-- Floating Bottom Pill -->
   <button id="floatingCheckoutBtn" class="floating-checkout">
@@ -894,6 +1173,10 @@
         <h2 id="cartHeaderTitle">My Cart (0 items)</h2>
       </div>
 
+      <div id="cartGiftNote" class="promo-pill" style="display:none; margin-top:14px;">
+        <strong>Website Exclusive Unlocked:</strong> Free pair of Pro Finger Sleeves (₦2,500 value) added automatically to your order.
+      </div>
+
       <div id="cartList" class="cart-list"></div>
 
       <div id="cartDetailsSection">
@@ -903,18 +1186,28 @@
             <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="lagos" checked />
               <span>
-                Lagos Same-Day Delivery (Bolt / inDrive)
-                <span class="delivery-sub">Dispatch fee is based on your address distance & paid directly to the rider on arrival</span>
+                Lagos Same-Day (Bolt / inDrive)
+                <span class="delivery-sub">Pay full item total now • Rider fee (₦2.5k–₦4.5k) paid on arrival</span>
               </span>
             </span>
-            <span class="delivery-badge">Pay rider</span>
+            <span class="delivery-badge">Full pay</span>
+          </label>
+          <label class="delivery-opt">
+            <span class="delivery-opt-main">
+              <input type="radio" name="deliveryMethod" value="lagos_pod" />
+              <span>
+                Lagos Payment on Delivery
+                <span class="delivery-sub">Pay ₦5,000 commitment fee now • Balance + rider fee on arrival</span>
+              </span>
+            </span>
+            <span class="delivery-badge">₦5,000 now</span>
           </label>
           <label class="delivery-opt">
             <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="nationwide" />
               <span>
                 Nationwide Dispatch (Outside Lagos)
-                <span class="delivery-sub">Park / waybill delivery across Nigeria</span>
+                <span class="delivery-sub">2–3 working days via park/waybill</span>
               </span>
             </span>
             <span class="delivery-badge">₦5,500</span>
@@ -926,12 +1219,20 @@
             <span>Items Subtotal</span>
             <span id="subtotalText">₦0</span>
           </div>
+          <div class="totals-line" id="freeGiftTotalLine" style="display:none; color: var(--green); font-weight: 600;">
+            <span>Free Gift (Pro Finger Sleeves)</span>
+            <span>₦0 <s style="color: var(--text-muted); font-weight: 400; margin-left: 4px;">₦2,500</s></span>
+          </div>
           <div class="totals-line">
             <span>Delivery</span>
-            <span id="deliveryText">Paid on arrival (Bolt/inDrive)</span>
+            <span id="deliveryText">₦2,500–₦4,500 (paid to rider)</span>
+          </div>
+          <div class="totals-line" id="balanceDueLine" style="display:none; color: var(--text); font-weight: 600;">
+            <span>Balance on Delivery</span>
+            <span id="balanceDueText">₦0</span>
           </div>
           <div class="totals-line grand">
-            <span>Pay Upfront Now</span>
+            <span id="grandTotalLabel">Total to Pay</span>
             <span id="grandTotalText">₦0</span>
           </div>
         </div>
@@ -954,8 +1255,11 @@
             <label for="custAddress">Full Delivery Address & Landmark</label>
             <input type="text" id="custAddress" required placeholder="House/Street, Bus Stop, Area, State" />
           </div>
+          <div class="paystack-trust-line">
+            🔒 Secured by Paystack • Pay via Bank Transfer, USSD, or Card (Instant Confirmation)
+          </div>
           <button type="submit" class="paystack-btn" id="paystackSubmitBtn">
-            Pay with Card or Bank Transfer →
+            Pay via Bank Transfer, USSD or Card →
           </button>
         </form>
         <div class="warranty-badge full-width">
@@ -965,7 +1269,6 @@
           </svg>
           Tested before dispatch • 7-Day Instant Replacement if faulty on arrival
         </div>
-        <div class="secure-note">Secured upfront checkout powered by Paystack</div>
       </div>
 
       <div id="receiptCard" class="receipt-card"></div>
@@ -976,6 +1279,7 @@
     const PAYSTACK_PUBLIC_KEY = 'pk_live_d6271ed67839534fe43a538a3217dc2d6f270405';
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
+    const COMMITMENT_FEE = 5000;
 
     // Full Product Catalogue
     const PRODUCTS = [
@@ -989,6 +1293,7 @@
         rating: '4.9',
         reviews: 84,
         img: './cx26.JPG',
+        compat: 'iPhone (MagSafe) + Android (Clip & Magnetic Plate included in the box).',
         desc: 'High-speed magnetic semiconductor cooler with RGB fan, Type-C cord, magnetic sticky plate, and detachable clips for non-MagSafe phones.'
       },
       {
@@ -1001,6 +1306,7 @@
         rating: '4.8',
         reviews: 62,
         img: './cx12.JPG',
+        compat: 'iPhone (MagSafe) + Android (Clip & Magnetic Plate included in the box).',
         desc: 'Play wire-free with the detachable 2000mAh battery pack or plug in via Type-C. Includes magnetic sticky plate for non-MagSafe devices.'
       },
       {
@@ -1013,6 +1319,7 @@
         rating: '4.8',
         reviews: 51,
         img: './cx07.JPG',
+        compat: 'iPhone (MagSafe) + Android (Clip & Magnetic Plate included in the box).',
         desc: '15W rapid magnetic cooling with dual back clips, sticky plate, Type-C cable, and a cleaning brush to keep airflow unobstructed.'
       },
       {
@@ -1025,6 +1332,7 @@
         rating: '4.7',
         reviews: 95,
         img: './cx20.JPG',
+        compat: 'iPhone (MagSafe) + Android (Clip & Magnetic Plate included in the box).',
         desc: 'Compact dual-purpose magnetic & clip-on cooler with Type-C cable and magnetic sticky plate—stops overheating during ranked matches.'
       },
       {
@@ -1037,12 +1345,13 @@
         rating: '4.9',
         reviews: 39,
         img: './cx05.JPG',
+        compat: 'iPad & Android Tablets (Clip & Magnetic Plate included in the box).',
         desc: '30W overfrequency cooling engineered for iPads and tablets, complete with oversized magnetic plate, tablet clips, and red Type-C cable.'
       },
       {
         id: 'edc-pro',
         name: 'KZ EDC Pro In-Ear Monitor (IEM)',
-        category: 'Audio',
+        category: 'IEMs',
         price: 15000,
         oldPrice: 18500,
         badge: 'PRO AUDIO',
@@ -1054,7 +1363,7 @@
       {
         id: 'splitter-2in1',
         name: '2-in-1 Type-C to 3.5mm Charge & Play Adapter',
-        category: 'Audio',
+        category: 'IEMs',
         price: 9000,
         oldPrice: 11500,
         badge: 'CHARGE + AUDIO',
@@ -1066,7 +1375,7 @@
       {
         id: 'typec-splitter',
         name: 'Type-C to 3.5mm Gaming Audio Adapter',
-        category: 'Audio',
+        category: 'IEMs',
         price: 5000,
         oldPrice: 6500,
         badge: '',
@@ -1078,7 +1387,7 @@
       {
         id: 'gloves',
         name: 'E-Sports Gaming Gloves (Thumb & Index)',
-        category: 'Sleeves',
+        category: 'Finger Sleeves',
         price: 4500,
         oldPrice: 6000,
         badge: 'ANTI-SWEAT',
@@ -1090,7 +1399,7 @@
       {
         id: 'pro-sleeves',
         name: 'Dagel Pro Edition Gaming Finger Sleeves',
-        category: 'Sleeves',
+        category: 'Finger Sleeves',
         price: 2500,
         oldPrice: 3500,
         badge: 'TOP ADD-ON',
@@ -1172,8 +1481,15 @@
         .filter(Boolean);
     }
 
+    function hasCoolerInCart() {
+      return Object.keys(cart).some(id => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        return prod && prod.category === 'Coolers' && cart[id] > 0;
+      });
+    }
+
     function renderPills() {
-      const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+      const categories = ['All', 'Coolers', 'IEMs', 'Finger Sleeves', 'Under ₦15k'];
       const pillsEl = document.getElementById('categoryPills');
       pillsEl.innerHTML = '';
       categories.forEach(cat => {
@@ -1194,7 +1510,9 @@
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       const gridEl = document.getElementById('productGrid');
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchCat =
+          activeCategory === 'All' ||
+          (activeCategory === 'Under ₦15k' ? p.price <= 15000 : p.category === activeCategory);
         const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
@@ -1212,6 +1530,7 @@
             <button type="button" class="quick-add" onclick="event.stopPropagation(); addToCart('${p.id}')">+ Add</button>
           </div>
           <div class="card-title">${p.name}</div>
+          ${p.compat ? `<div class="compat-line"><strong>Works with:</strong> ${p.compat}</div>` : ''}
           <div class="price-row">
             <span class="price">${fmt(p.price)}</span>
             ${p.oldPrice ? `<span class="old-price">${fmt(p.oldPrice)}</span>` : ''}
@@ -1234,7 +1553,16 @@
       const methodEl = document.querySelector('input[name="deliveryMethod"]:checked');
       const method = methodEl ? methodEl.value : 'lagos';
       const delivery = (count > 0 && method === 'nationwide') ? NATIONWIDE_FEE : 0;
-      return { count, subtotal, delivery, total: subtotal + delivery, method };
+
+      let payNow = subtotal + delivery;
+      let balanceDue = 0;
+
+      if (count > 0 && method === 'lagos_pod') {
+        payNow = Math.min(COMMITMENT_FEE, subtotal);
+        balanceDue = Math.max(0, subtotal - payNow);
+      }
+
+      return { count, subtotal, delivery, total: payNow, balanceDue, method };
     }
 
     window.addToCart = (id) => {
@@ -1254,7 +1582,8 @@
     };
 
     function syncCartUI() {
-      const { count, subtotal, delivery, total, method } = getCartTotals();
+      const { count, subtotal, delivery, total, balanceDue, method } = getCartTotals();
+      const coolerBonus = hasCoolerInCart();
       document.getElementById('navCartCount').textContent = count;
 
       const btn = document.getElementById('floatingCheckoutBtn');
@@ -1270,15 +1599,22 @@
       document.getElementById('cartHeaderTitle').textContent = `My Cart (${count} ${count === 1 ? 'item' : 'items'})`;
       const cartListEl = document.getElementById('cartList');
       const detailsSec = document.getElementById('cartDetailsSection');
+      const cartGiftNote = document.getElementById('cartGiftNote');
+      const freeGiftTotalLine = document.getElementById('freeGiftTotalLine');
 
       if (count === 0) {
+        cartGiftNote.style.display = 'none';
+        freeGiftTotalLine.style.display = 'none';
         cartListEl.innerHTML = '<div class="empty-state">Your cart is empty. Tap "+ Add" on any gadget to start.</div>';
         detailsSec.style.display = 'none';
         return;
       }
 
       detailsSec.style.display = 'block';
-      cartListEl.innerHTML = Object.entries(cart).map(([id, qty]) => {
+      cartGiftNote.style.display = coolerBonus ? 'block' : 'none';
+      freeGiftTotalLine.style.display = coolerBonus ? 'flex' : 'none';
+
+      const itemsHtml = Object.entries(cart).map(([id, qty]) => {
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return '';
         return `
@@ -1297,12 +1633,42 @@
         `;
       }).join('');
 
+      const freeGiftHtml = coolerBonus ? `
+        <div class="cart-row free-gift-row">
+          <img src="./proSleeves.JPG" alt="Free Dagel Pro Finger Sleeves" />
+          <div class="cart-row-info">
+            <div class="cart-row-title">Dagel Pro Edition Gaming Finger Sleeves</div>
+            <div class="cart-row-price">
+              <span style="color: var(--green);">₦0</span>
+              <span class="old-price">₦2,500</span>
+            </div>
+          </div>
+          <span class="free-gift-tag">Free Gift</span>
+        </div>
+      ` : '';
+
+      cartListEl.innerHTML = itemsHtml + freeGiftHtml;
+
+      const balanceDueLine = document.getElementById('balanceDueLine');
+      const grandTotalLabel = document.getElementById('grandTotalLabel');
+
       document.getElementById('subtotalText').textContent = fmt(subtotal);
-      document.getElementById('deliveryText').textContent = method === 'lagos'
-        ? 'Paid on arrival (Bolt/inDrive)'
-        : fmt(delivery);
-      document.getElementById('grandTotalText').textContent = fmt(total);
-      document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} via Paystack →`;
+      if (method === 'lagos_pod') {
+        document.getElementById('deliveryText').textContent = '₦2,500–₦4,500 (paid to rider)';
+        balanceDueLine.style.display = 'flex';
+        document.getElementById('balanceDueText').textContent = fmt(balanceDue);
+        grandTotalLabel.textContent = 'Commitment Fee (Pay Now)';
+        document.getElementById('grandTotalText').textContent = fmt(total);
+        document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} Commitment Fee →`;
+      } else {
+        document.getElementById('deliveryText').textContent = method === 'lagos'
+          ? '₦2,500–₦4,500 (paid to rider)'
+          : fmt(delivery);
+        balanceDueLine.style.display = 'none';
+        grandTotalLabel.textContent = 'Total to Pay';
+        document.getElementById('grandTotalText').textContent = fmt(total);
+        document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} • Bank Transfer, USSD or Card →`;
+      }
     }
 
     const sheetBackdrop = document.getElementById('sheetBackdrop');
@@ -1312,7 +1678,12 @@
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
       trackTikTokEvent('ViewContent', [p], p.price);
-      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Ferogadgets, I have a question about ${p.name} (${fmt(p.price)}).`)}`;
+      const compatHtml = p.compat
+        ? `<div class="compat-badge-sheet"><strong>Works with:</strong> ${p.compat}</div>`
+        : '';
+      const coolerBonusHtml = p.category === 'Coolers'
+        ? `<div class="promo-pill"><strong>Website Exclusive:</strong> Free pair of Pro Finger Sleeves (₦2,500 value) added automatically with this cooler.</div>`
+        : '';
 
       sheetContent.innerHTML = `
         <div class="sheet-handle"></div>
@@ -1322,7 +1693,9 @@
           <div class="sheet-price">${fmt(p.price)}</div>
         </div>
         <div class="rating" style="margin-top:6px;">★ ${p.rating} <span>(${p.reviews} reviews)</span></div>
+        ${compatHtml}
         <p class="sheet-desc">${p.desc}</p>
+        ${coolerBonusHtml}
         <button type="button" class="sheet-cta" onclick="addToCart('${p.id}'); closeProductSheet();">
           Add to cart • ${fmt(p.price)}
         </button>
@@ -1333,9 +1706,6 @@
           </svg>
           Tested before dispatch • 7-Day Instant Replacement if faulty on arrival
         </div>
-        <a class="sheet-wa" href="${waLink}" target="_blank" rel="noopener noreferrer">
-          Have questions? Ask on WhatsApp
-        </a>
       `;
       sheetBackdrop.classList.add('open');
     };
@@ -1361,23 +1731,26 @@
 
     document.getElementById('checkoutForm').onsubmit = (e) => {
       e.preventDefault();
-      const { count, subtotal, total, method } = getCartTotals();
+      const { count, subtotal, total, balanceDue, method } = getCartTotals();
       if (count === 0) return;
 
       const checkoutItems = getCartItemsWithQty();
+      const coolerBonus = hasCoolerInCart();
 
       const name = document.getElementById('custName').value.trim();
       const email = document.getElementById('custEmail').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const orderRef = 'FG_' + Date.now();
-      const deliveryLabel = method === 'lagos'
-        ? 'Lagos Same-Day (Bolt/inDrive - Pay rider on arrival)'
-        : 'Nationwide Dispatch (₦5,500 paid)';
+      const deliveryLabel = method === 'lagos_pod'
+        ? `Lagos Payment on Delivery (₦${total.toLocaleString('en-NG')} commitment paid • Balance due: ${fmt(balanceDue)} + rider fee)`
+        : method === 'lagos'
+          ? 'Lagos Same-Day (Bolt/inDrive - Usually ₦2,500–₦4,500 paid to rider)'
+          : 'Nationwide Dispatch (₦5,500 paid - 2–3 working days)';
 
       const itemsSummary = checkoutItems
         .map(prod => `${prod.name} x${prod.qty}`)
-        .join(', ');
+        .join(', ') + (coolerBonus ? ' + FREE Pro Finger Sleeves (Website Gift)' : '');
 
       identifyTikTokCustomer(email, phone, email || phone);
       trackTikTokEvent('InitiateCheckout', checkoutItems, total, orderRef + '_init');
@@ -1404,7 +1777,8 @@
           const waReceiptText = encodeURIComponent(
             `NEW PAID ORDER (${response.reference})\n` +
             `Items: ${itemsSummary}\n` +
-            `Amount Paid: ${fmt(total)}\n` +
+            `Paid Now: ${fmt(total)}\n` +
+            (method === 'lagos_pod' ? `Balance on Delivery: ${fmt(balanceDue)} (+ rider fee)\n` : '') +
             `Delivery: ${deliveryLabel}\n` +
             `Name: ${name}\n` +
             `Phone: ${phone}\n` +
@@ -1418,11 +1792,15 @@
           receiptCard.style.display = 'block';
           receiptCard.innerHTML = `
             <div class="receipt-check">✓</div>
-            <h3>Payment Confirmed!</h3>
+            <h3>${method === 'lagos_pod' ? 'Commitment Fee Confirmed!' : 'Payment Confirmed!'}</h3>
             <div class="receipt-meta">
               Reference: <strong>${response.reference}</strong><br/>
               Amount Paid: <strong>${fmt(total)}</strong><br/>
-              ${method === 'lagos' ? 'Reminder: Rider fee (Bolt/inDrive) is paid upon delivery.' : 'Nationwide dispatch fee included.'}
+              ${method === 'lagos_pod'
+                ? `Balance due on delivery: <strong>${fmt(balanceDue)}</strong> (+ rider fee ₦2,500–₦4,500).`
+                : method === 'lagos'
+                  ? 'Reminder: Rider fee (usually ₦2,500–₦4,500) is paid upon delivery.'
+                  : 'Nationwide dispatch fee included (2–3 working days).'}
             </div>
             <a class="receipt-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waReceiptText}" target="_blank" rel="noopener noreferrer">
               Send Order Details to WhatsApp →
@@ -1433,6 +1811,11 @@
       });
 
       handler.openIframe();
+    };
+
+    window.openProof = (src) => {
+      document.getElementById('proofLightboxImg').src = src;
+      document.getElementById('proofLightbox').classList.add('open');
     };
 
     renderPills();
