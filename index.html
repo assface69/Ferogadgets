@@ -1071,13 +1071,13 @@
   <!-- Social Proof Bar -->
   <div class="social-proof-bar" aria-label="Store Trust Highlights">
     <div class="social-proof-inner">
-      <span class="social-proof-item">12,000+ Gaming Gadgets Sold Since 2022</span>
+      <span class="social-proof-item">1,500+ Gaming Gadgets Sold Since 2023</span>
       <span class="social-proof-dot">•</span>
       <a href="#reviews" class="social-proof-item" style="color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.45); cursor: pointer;">
         <span style="color: var(--star);">★</span> 4.9 Verified Reviews
       </a>
       <span class="social-proof-dot">•</span>
-      <span class="social-proof-item">Same-Day Lagos Dispatch</span>
+      <span class="social-proof-item">Same-Day Lagos Delivery</span>
     </div>
   </div>
 
@@ -1090,7 +1090,7 @@
   <div id="catalogue" class="container">
     <div class="section-header">
       <h1>Gaming Gear Catalogue</h1>
-      <p>Same-day Lagos dispatch via Bolt/inDrive • Nationwide delivery across Nigeria</p>
+      <p>Same-day Lagos delivery via Bolt/inDrive • Nationwide delivery anywhere in Nigeria</p>
     </div>
 
     <div class="search-wrap">
@@ -1167,6 +1167,13 @@
       </details>
 
       <details class="faq-item">
+        <summary>Why is there a ₦3,000 deposit for Payment on Delivery?</summary>
+        <div class="faq-answer">
+          You aren't paying extra — the ₦3,000 is deducted straight from your total. In the past, riders have made trips for unpaid orders only for buyers to go unreachable on arrival. This deposit locks in your order before we book a rider and helps prevent wasted trips.
+        </div>
+      </details>
+
+      <details class="faq-item">
         <summary>Can I pay via Bank Transfer?</summary>
         <div class="faq-answer">
           Yes. Tap <strong>Pay via Paystack</strong> at checkout and choose the <strong>Transfer</strong> option to pay instantly from any Nigerian bank app—you get an automatic confirmation receipt right away.
@@ -1176,7 +1183,7 @@
       <details class="faq-item">
         <summary>How fast is Lagos delivery?</summary>
         <div class="faq-answer">
-          Orders placed before 5 PM are dispatched the <strong>same day</strong> via Bolt or inDrive (usually ₦2,500–₦4,500, paid directly to the rider on arrival). Outside Lagos, park/waybill delivery takes 2–3 working days.
+          Orders placed before 5 PM are delivered the <strong>same day</strong> via Bolt or inDrive (usually ₦2,000–₦5,000, paid directly to the rider on arrival). Outside Lagos, park/waybill delivery anywhere in Nigeria takes 2–3 working days.
         </div>
       </details>
     </div>
@@ -1188,7 +1195,7 @@
       <a href="#reviews" style="color: var(--text); text-decoration: none; margin: 0 8px;">Reviews</a> •
       <a href="#faq" style="color: var(--text); text-decoration: none; margin: 0 8px;">FAQ</a>
     </div>
-    <div>© 2026 Ferogadgets • Tested before dispatch • Lagos, Nigeria</div>
+    <div>© 2026 Ferogadgets • Tested before delivery • Lagos, Nigeria</div>
     <div>
       Need help with a bulk order?
       <a
@@ -1203,7 +1210,7 @@
   </footer>
 
   <!-- Proof Screenshot Zoom Modal -->
-  <div id="proofLightbox" class="proof-lightbox" onclick="this.classList.remove('open')">
+  <div id="proofLightbox" class="proof-lightbox">
     <img id="proofLightboxImg" src="" alt="Customer proof enlarged" />
   </div>
 
@@ -1238,8 +1245,8 @@
             <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="lagos" checked />
               <span>
-                Lagos Same-Day (Bolt / inDrive)
-                <span class="delivery-sub">Pay full item total now • Rider fee (₦2.5k–₦4.5k) paid on arrival</span>
+                Lagos Same-Day Delivery (Bolt / inDrive)
+                <span class="delivery-sub">Pay full item total now • Rider fee (₦2,000–₦5,000) paid on arrival</span>
               </span>
             </span>
             <span class="delivery-badge">Full pay</span>
@@ -1249,16 +1256,19 @@
               <input type="radio" name="deliveryMethod" value="lagos_pod" />
               <span>
                 Lagos Payment on Delivery
-                <span class="delivery-sub">Pay ₦5,000 commitment fee now • Balance + rider fee on arrival</span>
+                <span class="delivery-sub">
+                  ₦3,000 deposit now • Balance + rider fee (₦2k–₦5k) on arrival.<br/>
+                  <em style="color: var(--text);">Deducted from your total — locks in your order before we book a rider, helping us avoid uncollected deliveries and wasted trips.</em>
+                </span>
               </span>
             </span>
-            <span class="delivery-badge">₦5,000 now</span>
+            <span class="delivery-badge">₦3,000 now</span>
           </label>
           <label class="delivery-opt">
             <span class="delivery-opt-main">
               <input type="radio" name="deliveryMethod" value="nationwide" />
               <span>
-                Nationwide Dispatch (Outside Lagos)
+                Nationwide Delivery (Outside Lagos — Anywhere in Nigeria)
                 <span class="delivery-sub">2–3 working days via park/waybill</span>
               </span>
             </span>
@@ -1277,7 +1287,7 @@
           </div>
           <div class="totals-line">
             <span>Delivery</span>
-            <span id="deliveryText">₦2,500–₦4,500 (paid to rider)</span>
+            <span id="deliveryText">₦2,000–₦5,000 (paid to rider)</span>
           </div>
           <div class="totals-line" id="balanceDueLine" style="display:none; color: var(--text); font-weight: 600;">
             <span>Balance on Delivery</span>
@@ -1314,9 +1324,9 @@
               <span>Tap to zoom</span>
             </div>
             <div class="cart-proof-grid">
-              <img class="cart-proof-thumb" src="./proof4.PNG" alt="Buyer receipt 1" onclick="openProof('./proof4.PNG')" loading="lazy" />
-              <img class="cart-proof-thumb" src="./proof1.PNG" alt="Jumia verified review" onclick="openProof('./proof1.PNG')" loading="lazy" />
-              <img class="cart-proof-thumb" src="./proof7.PNG" alt="Buyer receipt 2" onclick="openProof('./proof7.PNG')" loading="lazy" />
+              <img class="cart-proof-thumb" src="./proof14.PNG" alt="WhatsApp Feedback #11" onclick="openProof('./proof14.PNG')" loading="lazy" />
+              <img class="cart-proof-thumb" src="./proof12.PNG" alt="WhatsApp Feedback #9" onclick="openProof('./proof12.PNG')" loading="lazy" />
+              <img class="cart-proof-thumb" src="./proof9.PNG" alt="WhatsApp Feedback #6" onclick="openProof('./proof9.PNG')" loading="lazy" />
             </div>
           </div>
 
@@ -1332,7 +1342,7 @@
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <path d="m9 12 2 2 4-4"></path>
           </svg>
-          Tested before dispatch • 7-Day Instant Replacement if faulty on arrival
+          Tested before delivery • 7-Day Instant Replacement if faulty on arrival
         </div>
       </div>
 
@@ -1344,15 +1354,15 @@
     const PAYSTACK_PUBLIC_KEY = 'pk_live_d6271ed67839534fe43a538a3217dc2d6f270405';
     const WHATSAPP_NUMBER = '2349064925577';
     const NATIONWIDE_FEE = 5500;
-    const COMMITMENT_FEE = 5000;
+    const COMMITMENT_FEE = 3000;
 
-    // Full Product Catalogue (₦1,000 deducted from all coolers; Comfort Sleeves updated to ₦1,800)
+    // Full Product Catalogue
     const PRODUCTS = [
       {
         id: 'cx26',
         name: 'MEMO CX26 Magnetic Phone Cooler',
         category: 'Coolers',
-        price: 28500,
+        price: 27500,
         oldPrice: 34000,
         badge: 'HOT',
         rating: '4.9',
@@ -1378,7 +1388,7 @@
         id: 'cx07',
         name: 'MEMO CX07 15W Magnetic Phone Cooler',
         category: 'Coolers',
-        price: 20000,
+        price: 19500,
         oldPrice: 24000,
         badge: '15W',
         rating: '4.8',
@@ -1404,7 +1414,7 @@
         id: 'cx05',
         name: 'MEMO CX05 30W iPad / Tablet Magnetic Cooler',
         category: 'Coolers',
-        price: 34000,
+        price: 35000,
         oldPrice: 42000,
         badge: '30W PRO',
         rating: '4.9',
@@ -1731,15 +1741,15 @@
 
       document.getElementById('subtotalText').textContent = fmt(subtotal);
       if (method === 'lagos_pod') {
-        document.getElementById('deliveryText').textContent = '₦2,500–₦4,500 (paid to rider)';
+        document.getElementById('deliveryText').textContent = '₦2,000–₦5,000 (paid to rider)';
         balanceDueLine.style.display = 'flex';
         document.getElementById('balanceDueText').textContent = fmt(balanceDue);
-        grandTotalLabel.textContent = 'Commitment Fee (Pay Now)';
+        grandTotalLabel.textContent = 'Deposit (Pay Now)';
         document.getElementById('grandTotalText').textContent = fmt(total);
-        document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} Commitment Fee →`;
+        document.getElementById('paystackSubmitBtn').textContent = `Pay ${fmt(total)} Deposit →`;
       } else {
         document.getElementById('deliveryText').textContent = method === 'lagos'
-          ? '₦2,500–₦4,500 (paid to rider)'
+          ? '₦2,000–₦5,000 (paid to rider)'
           : fmt(delivery);
         balanceDueLine.style.display = 'none';
         grandTotalLabel.textContent = 'Total to Pay';
@@ -1748,8 +1758,45 @@
       }
     }
 
+    // =========================================================
+    // OVERLAYS & SWIPE-BACK / BROWSER BACK BUTTON SUPPORT
+    // =========================================================
     const sheetBackdrop = document.getElementById('sheetBackdrop');
     const sheetContent = document.getElementById('sheetContent');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const proofLightbox = document.getElementById('proofLightbox');
+
+    let overlayDepth = 0;
+
+    function pushOverlayState(name) {
+      history.pushState({ overlay: name }, '');
+      overlayDepth++;
+    }
+
+    function closeTopOverlayFromUI(closeFn) {
+      closeFn();
+      if (overlayDepth > 0) {
+        history.back();
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (proofLightbox.classList.contains('open')) {
+        proofLightbox.classList.remove('open');
+        overlayDepth = Math.max(0, overlayDepth - 1);
+        return;
+      }
+      if (cartBackdrop.classList.contains('open')) {
+        cartBackdrop.classList.remove('open');
+        overlayDepth = Math.max(0, overlayDepth - 1);
+        return;
+      }
+      if (sheetBackdrop.classList.contains('open')) {
+        sheetBackdrop.classList.remove('open');
+        overlayDepth = Math.max(0, overlayDepth - 1);
+        return;
+      }
+    });
 
     window.openProductSheet = (id) => {
       const p = PRODUCTS.find(x => x.id === id);
@@ -1781,24 +1828,51 @@
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <path d="m9 12 2 2 4-4"></path>
           </svg>
-          Tested before dispatch • 7-Day Instant Replacement if faulty on arrival
+          Tested before delivery • 7-Day Instant Replacement if faulty on arrival
         </div>
       `;
-      sheetBackdrop.classList.add('open');
+      if (!sheetBackdrop.classList.contains('open')) {
+        sheetBackdrop.classList.add('open');
+        pushOverlayState('product');
+      }
     };
 
-    window.closeProductSheet = () => sheetBackdrop.classList.remove('open');
+    window.closeProductSheet = () => {
+      if (sheetBackdrop.classList.contains('open')) {
+        closeTopOverlayFromUI(() => sheetBackdrop.classList.remove('open'));
+      }
+    };
     sheetBackdrop.onclick = (e) => { if (e.target === sheetBackdrop) closeProductSheet(); };
 
-    const cartBackdrop = document.getElementById('cartBackdrop');
     const openCart = () => {
       syncCartUI();
-      cartBackdrop.classList.add('open');
+      if (!cartBackdrop.classList.contains('open')) {
+        cartBackdrop.classList.add('open');
+        pushOverlayState('cart');
+      }
+    };
+    const closeCart = () => {
+      if (cartBackdrop.classList.contains('open')) {
+        closeTopOverlayFromUI(() => cartBackdrop.classList.remove('open'));
+      }
     };
     document.getElementById('floatingCheckoutBtn').onclick = openCart;
     document.getElementById('navCartBtn').onclick = openCart;
-    document.getElementById('closeCartBtn').onclick = () => cartBackdrop.classList.remove('open');
-    cartBackdrop.onclick = (e) => { if (e.target === cartBackdrop) cartBackdrop.classList.remove('open'); };
+    document.getElementById('closeCartBtn').onclick = closeCart;
+    cartBackdrop.onclick = (e) => { if (e.target === cartBackdrop) closeCart(); };
+
+    window.openProof = (src) => {
+      document.getElementById('proofLightboxImg').src = src;
+      if (!proofLightbox.classList.contains('open')) {
+        proofLightbox.classList.add('open');
+        pushOverlayState('proof');
+      }
+    };
+    proofLightbox.onclick = () => {
+      if (proofLightbox.classList.contains('open')) {
+        closeTopOverlayFromUI(() => proofLightbox.classList.remove('open'));
+      }
+    };
 
     document.querySelectorAll('input[name="deliveryMethod"]').forEach(radio => {
       radio.onchange = syncCartUI;
@@ -1820,10 +1894,10 @@
       const address = document.getElementById('custAddress').value.trim();
       const orderRef = 'FG_' + Date.now();
       const deliveryLabel = method === 'lagos_pod'
-        ? `Lagos Payment on Delivery (₦${total.toLocaleString('en-NG')} commitment paid • Balance due: ${fmt(balanceDue)} + rider fee)`
+        ? `Lagos Payment on Delivery (₦${total.toLocaleString('en-NG')} deposit paid • Balance due: ${fmt(balanceDue)} + rider fee ₦2,000–₦5,000)`
         : method === 'lagos'
-          ? 'Lagos Same-Day (Bolt/inDrive - Usually ₦2,500–₦4,500 paid to rider)'
-          : 'Nationwide Dispatch (₦5,500 paid - 2–3 working days)';
+          ? 'Lagos Same-Day Delivery (Bolt/inDrive - Usually ₦2,000–₦5,000 paid to rider)'
+          : 'Nationwide Delivery (Outside Lagos — Anywhere in Nigeria • ₦5,500 paid - 2–3 working days)';
 
       const itemsSummary = checkoutItems
         .map(prod => `${prod.name} x${prod.qty}`)
@@ -1869,15 +1943,15 @@
           receiptCard.style.display = 'block';
           receiptCard.innerHTML = `
             <div class="receipt-check">✓</div>
-            <h3>${method === 'lagos_pod' ? 'Commitment Fee Confirmed!' : 'Payment Confirmed!'}</h3>
+            <h3>${method === 'lagos_pod' ? 'Deposit Confirmed!' : 'Payment Confirmed!'}</h3>
             <div class="receipt-meta">
               Reference: <strong>${response.reference}</strong><br/>
               Amount Paid: <strong>${fmt(total)}</strong><br/>
               ${method === 'lagos_pod'
-                ? `Balance due on delivery: <strong>${fmt(balanceDue)}</strong> (+ rider fee ₦2,500–₦4,500).`
+                ? `Balance due on delivery: <strong>${fmt(balanceDue)}</strong> (+ rider fee ₦2,000–₦5,000).`
                 : method === 'lagos'
-                  ? 'Reminder: Rider fee (usually ₦2,500–₦4,500) is paid upon delivery.'
-                  : 'Nationwide dispatch fee included (2–3 working days).'}
+                  ? 'Reminder: Rider fee (usually ₦2,000–₦5,000) is paid upon delivery.'
+                  : 'Nationwide delivery fee included (2–3 working days, anywhere in Nigeria).'}
             </div>
             <a class="receipt-wa-btn" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waReceiptText}" target="_blank" rel="noopener noreferrer">
               Send Order Details to WhatsApp →
@@ -1888,11 +1962,6 @@
       });
 
       handler.openIframe();
-    };
-
-    window.openProof = (src) => {
-      document.getElementById('proofLightboxImg').src = src;
-      document.getElementById('proofLightbox').classList.add('open');
     };
 
     // Render all 17 Customer Proof Screenshots (proof1.PNG–proof17.PNG, mixed order)
